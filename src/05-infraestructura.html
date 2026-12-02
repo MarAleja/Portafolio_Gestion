@@ -1,0 +1,109 @@
+<p>La infraestructura se dimensionó alrededor de las tecnologías ya seleccionadas en el <a href="04-evaluacion-tecnologia.html">capítulo 04</a>, como pide la Actividad de Módulo 4. Ningún requisito se da por verificado sin una inspección en sitio que registre fotografía, ubicación, fecha, responsable, prueba y dictamen.</p>
+
+<h2><span class="sec">5.1</span>Matriz tecnología → infraestructura</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología seleccionada</th><th>Instalaciones y acondicionamiento</th><th>Modificación a lo existente</th><th>Evidencia para cerrar</th></tr></thead>
+<tbody>
+<tr><td><strong>5 × Mindray VS 9</strong></td><td>Tomas con tierra física en circuito derivado; superficie o carro estable por puesto; cables fuera de rutas de tránsito; protección contra lluvia; iluminación suficiente.</td><td>Derivar un circuito desde la línea más cercana al sector; canalización y pasacables.</td><td>Inventario, ficha técnica, prueba de red/tierra, plan de limpieza, brazaletes y sensores por puesto.</td></tr>
+<tr><td><strong>2 × cilindro tamaño E</strong></td><td>Carro o soporte anticaída; zona ventilada, protegida de impacto, calor, grasas e ignición; señal «No fumar»; cadena de reposición.</td><td>Ninguna a la red de gases: no se extiende la red fija (NOM-016, 6.3 no aplica a cilindros sueltos).</td><td>Trazabilidad de llenado, presión, inspección del cilindro, prueba de fugas, protocolo de manejo.</td></tr>
+<tr><td><strong>1 × Mindray BeneHeart D3</strong></td><td>Punto central visible y señalizado, sin bloquear circulación; toma para carga; electrodos adulto/pediátrico, cables ECG, papel; ruta despejada al carro rojo y a la sala de choque.</td><td>Comparte el circuito derivado de los monitores.</td><td>Checklist de autoprueba, prueba de descarga con carga de prueba, registro de seguridad eléctrica, entrenamiento.</td></tr>
+<tr><td><strong>1 × lavabo clínico fijo o Cambro MHWS18</strong></td><td>Agua segura y drenaje autorizado (fijo) o depósitos de agua limpia/residual con ruta de recarga y vaciado (portátil); jabón, toallas, solución alcoholada, contenedores RPBI.</td><td>Toma de agua y drenaje temporales si hay plomería cercana; si no, ninguna.</td><td>Prueba de agua (NOM-127), drenaje, limpieza y reposición por turno; aval de Epidemiología.</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">5.2</span>Energía eléctrica</h2>
+<div class="table-wrap"><table>
+<caption>Carga de placa de la configuración seleccionada (corriente máxima declarada por el fabricante)</caption>
+<thead><tr><th>Equipo</th><th class="num">Cant.</th><th class="num">Corriente unitaria</th><th class="num">Subtotal</th><th>Autonomía con batería</th></tr></thead>
+<tbody>
+<tr><td>Mindray VS 9</td><td class="num">5</td><td class="num">0.9 A</td><td class="num">4.5 A</td><td>≥ 8 h</td></tr>
+<tr><td>Mindray BeneHeart D3</td><td class="num">1</td><td class="num">1.8 A</td><td class="num">1.8 A</td><td>&gt; 100 descargas a 360 J</td></tr>
+<tr><td>Cilindros tamaño E · Cambro MHWS18</td><td class="num">2 · 1</td><td class="num">0 A</td><td class="num">0 A</td><td>No usan energía</td></tr>
+<tr><th colspan="3">Total de equipo biomédico</th><th class="num">6.3 A</th><td></td></tr>
+<tr><td colspan="3">Circuito típico disponible (dato del entrevistado)</td><td class="num">15 A</td><td></td></tr>
+<tr><td colspan="3">Límite de diseño conservador para carga continua (80 % de 15 A)</td><td class="num">12 A</td><td></td></tr>
+<tr><th colspan="3">Margen para aspiración portátil, iluminación y cargadores</th><th class="num">5.7 A</th><td>8.7 A hasta el límite nominal</td></tr>
+</tbody></table></div>
+<p class="small">Comparación: con cinco EDAN iM3 la carga sería 5.3 A, pero esa opción se descartó por autonomía. La Actividad de Módulo 4 usó un supuesto de 100 VA ÷ 127 V ≈ 0.79 A por monitor (3.94 A para cinco); los valores de placa lo sustituyen. Tensión nominal 127 V; los tres equipos aceptan 100–240 V CA, 50/60 Hz. Pendiente de medición en sitio: consumo de aspiración e iluminación y tensión real.</p>
+<div class="callout"><span class="ttl">Reglas de alimentación</span>
+<ul>
+  <li><strong>Circuito derivado con tierra física</strong>, respaldado por la planta de emergencia, con cableado protegido del agua y fuera de zonas de tránsito (NOM-016, num. 6.2 y 6.7.6; NOM-001-SEDE, art. 517).</li>
+  <li><strong>Prohibidos</strong> multicontactos y extensiones domésticas para equipo electromédico. Una extensión de grado hospitalario con tierra solo se usa como excepción documentada por Mantenimiento (ver <a href="07-cumplimiento.html#conflictos">conflicto 2</a>).</li>
+  <li><strong>Contingencia:</strong> si la toma no es segura, los monitores operan con batería al 100 % (≥ 8 h en el VS 9) y los kits manuales mientras se tiende alimentación de emergencia (compuerta de H5).</li>
+  <li>El monitor de respaldo se mantiene cargado desde F0, no se carga el día del evento.</li>
+</ul></div>
+
+<h3 id="escalamiento">Escalamiento a ~10 cubículos</h3>
+<p>Con 10 puestos activos y 1 monitor de respaldo, la carga sería 11 × 0.9 A + 1.8 A = <strong>11.7 A</strong>, prácticamente todo el límite de 12 A antes de sumar iluminación o aspiración. Por eso la fase de escalamiento <strong>requiere un segundo circuito derivado</strong>, una segunda estación de higiene (PolyJohn Bravo, 2 usuarios), monitores adicionales del mismo modelo y personal de refuerzo pedido por el Comando (compuerta de H11).</p>
+
+<h2><span class="sec">5.3</span>Agua, ambiente y oxígeno</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Concepto</th><th>Requisito</th></tr></thead>
+<tbody>
+<tr><td>Higiene de manos</td><td>Lavabo fijo preferido. Portátil: Cambro MHWS18 (68 L limpios / 77 L residuales); escalamiento con PolyJohn Bravo (83 / 91 L). Frecuencia de recarga medida en el simulacro y asignada por turno a Servicios Generales.</td></tr>
+<tr><td>Insumos por puesto</td><td>Jabón líquido, toallas desechables, solución alcoholada 60–80 %, contenedor RPBI y de punzocortantes, carteles de los 5 momentos de la OMS.</td></tr>
+<tr><td>Protección climática</td><td>Carpa o cubierta cerrada a la lluvia: el D3 es IPX4, pero la protección del VS 9 no está publicada y debe asumirse mínima. Piso firme, nivelado y con drenaje pluvial.</td></tr>
+<tr><td>Temperatura y humedad</td><td>Operación de los equipos evaluados entre 0 y 40 °C (D3 hasta 45 °C) y 15–95 % HR sin condensación; vigilar la temperatura bajo la carpa en horas de sol.</td></tr>
+<tr><td>Oxígeno</td><td>Dos cilindros tamaño E en carro, zona ventilada, lejos de calor, grasas e ignición; puntas nasales y mascarillas con reservorio a la mano; presión registrada en H10 y vigilada en M2.</td></tr>
+<tr><td>Residuos</td><td>Segregación RPBI desde el origen en cada puesto; el área no tiene almacén propio, se acuerdan ruta y horario de retiro con Servicios Generales (NOM-087).</td></tr>
+</tbody></table></div>
+
+<h2 id="distribucion"><span class="sec">5.4</span>Distribución funcional</h2>
+<figure>
+<svg viewBox="0 0 900 470" role="img" aria-label="Esquema funcional del área temporal: carril de ambulancias, entrada única, triaje, zona verde con cuatro puestos, higiene de manos, desfibrilador, oxígeno, punto de traslado a Urgencias y salida" style="width:100%;height:auto;border:1px solid #dbe1e6;border-radius:6px;background:#fff;font-family:'Source Sans 3',sans-serif">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17212b"/></marker></defs>
+  <rect x="20" y="410" width="860" height="44" fill="#eef1f3" stroke="#c4ccd3"/>
+  <text x="450" y="437" text-anchor="middle" font-size="15" font-weight="700" fill="#44515e">CARRIL DE AMBULANCIAS · siempre libre, sentido único</text>
+  <rect x="20" y="20" width="200" height="370" fill="#f5f7f8" stroke="#44515e"/>
+  <text x="120" y="48" text-anchor="middle" font-size="15" font-weight="700">URGENCIAS PERMANENTE</text>
+  <rect x="40" y="70" width="160" height="70" fill="#fbeceb" stroke="#b3261e"/><text x="120" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#b3261e">Sala de choque</text><text x="120" y="120" text-anchor="middle" font-size="13" fill="#b3261e">ROJOS · carro rojo</text>
+  <rect x="40" y="160" width="160" height="70" fill="#fdf4e0" stroke="#e0a100"/><text x="120" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a00">Urgencias / Anexo</text><text x="120" y="210" text-anchor="middle" font-size="13" fill="#8a5a00">AMARILLOS</text>
+  <rect x="40" y="250" width="160" height="60" fill="#fff" stroke="#c4ccd3"/><text x="120" y="277" text-anchor="middle" font-size="13">Admisión · SeuGea</text><text x="120" y="295" text-anchor="middle" font-size="12" fill="#6b7783">captura X7</text>
+  <rect x="250" y="20" width="630" height="370" fill="#fff" stroke="#17212b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="565" y="44" text-anchor="middle" font-size="15" font-weight="700">ÁREA TEMPORAL EXTERIOR (carpa) · esquema funcional, no a escala</text>
+  <rect x="740" y="300" width="120" height="70" fill="#e7f1f5" stroke="#0b4f6c"/><text x="800" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#0b4f6c">ENTRADA ÚNICA</text><text x="800" y="347" text-anchor="middle" font-size="12" fill="#0b4f6c">Seguridad · O1</text>
+  <rect x="580" y="300" width="140" height="70" fill="#fff" stroke="#17212b"/><text x="650" y="325" text-anchor="middle" font-size="14" font-weight="700">Triaje MC-IITT</text><text x="650" y="343" text-anchor="middle" font-size="12">tarjeta + brazalete (O2)</text><text x="650" y="359" text-anchor="middle" font-size="12">registro papel (O2b)</text>
+  <rect x="270" y="300" width="160" height="70" fill="#fff" stroke="#0b4f6c"/><text x="350" y="327" text-anchor="middle" font-size="14" font-weight="700">Punto de traslado</text><text x="350" y="346" text-anchor="middle" font-size="12">rojo / amarillo · SBAR (O6)</text>
+  <rect x="270" y="190" width="150" height="80" fill="#fff" stroke="#c4ccd3"/><text x="345" y="216" text-anchor="middle" font-size="13" font-weight="700">Desfibrilador D3</text><text x="345" y="234" text-anchor="middle" font-size="12">central y señalizado</text><text x="345" y="252" text-anchor="middle" font-size="12">+ 2 BVM</text>
+  <rect x="270" y="70" width="150" height="100" fill="#fff" stroke="#c4ccd3"/><text x="345" y="100" text-anchor="middle" font-size="13" font-weight="700">Punto de O₂</text><text x="345" y="118" text-anchor="middle" font-size="12">2 cilindros E en carro</text><text x="345" y="136" text-anchor="middle" font-size="12">ventilado · «No fumar»</text><text x="345" y="154" text-anchor="middle" font-size="12">lejos de calor</text>
+  <rect x="450" y="70" width="410" height="200" fill="#e8f4ec" stroke="#1d6b3a"/><text x="655" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1d6b3a">ZONA VERDE · re-triaje y atención (O3–O4)</text>
+  <g font-size="13" text-anchor="middle"><rect x="470" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="510" y="140">Puesto 1</text><text x="510" y="158" font-size="11">VS 9</text>
+  <rect x="565" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="605" y="140">Puesto 2</text><text x="605" y="158" font-size="11">VS 9</text>
+  <rect x="660" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="700" y="140">Puesto 3</text><text x="700" y="158" font-size="11">VS 9</text>
+  <rect x="755" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="795" y="140">Puesto 4</text><text x="795" y="158" font-size="11">VS 9</text></g>
+  <rect x="470" y="195" width="170" height="60" fill="#fff" stroke="#c4ccd3"/><text x="555" y="221" text-anchor="middle" font-size="12" font-weight="700">Respaldo: VS 9 #5</text><text x="555" y="238" text-anchor="middle" font-size="11">+ 4 kits manuales · 2 termómetros</text>
+  <rect x="660" y="195" width="175" height="60" fill="#e7f1f5" stroke="#0b4f6c"/><text x="747" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f6c">Higiene de manos</text><text x="747" y="238" text-anchor="middle" font-size="11" fill="#0b4f6c">a la entrada de la zona verde</text>
+  <rect x="450" y="300" width="110" height="70" fill="#fff" stroke="#c4ccd3"/><text x="505" y="327" text-anchor="middle" font-size="12" font-weight="700">Información y</text><text x="505" y="344" text-anchor="middle" font-size="12" font-weight="700">reunificación</text>
+  <g stroke="#17212b" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M740 335 L722 335"/>
+    <path d="M650 300 L650 272"/>
+    <path d="M615 370 V382 H350 V373"/>
+    <path d="M270 325 L202 205"/>
+    <path d="M270 345 L202 115"/>
+  </g>
+  
+</svg>
+<figcaption>Figura 5.1. Distribución funcional de la estrategia final. Actualiza el croquis de la Etapa 2 (<a href="02-plan-tecnologico.html#croquis">figura 2.1</a>) con la ubicación del desfibrilador, la estación de higiene y el punto de oxígeno separado de fuentes de calor. Las dimensiones reales se levantan en F0.4.</figcaption>
+</figure>
+
+<h2><span class="sec">5.5</span>Matriz de ingenierías (Actividad de Módulo 4, actualizada)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología</th><th>Carga eléctrica</th><th>Gases</th><th>Ventilación / ambiente</th><th>Espacio y clasificación</th><th>Normativa · audiencia</th></tr></thead>
+<tbody>
+<tr><td>Monitor VS 9 (×5)</td><td>0.9 A c/u, 100–240 V CA; 4.5 A en total</td><td>No requiere</td><td>Bajo cubierta; no obstruir rejillas; limpiar sin mojar conectores</td><td>Mesa o carro por puesto; zona clínica general (no aplica blanca/gris/negra)</td><td>NOM-001-SEDE art. 517; NOM-016; IEC 60601-1; ISO 80601-2-30/-61 · Enfermería usa; Biomédica verifica</td></tr>
+<tr><td>Cilindro E (×2)</td><td>0 A</td><td>O₂ medicinal certificado; regulador, manómetro, flujómetro</td><td>Ventilación suficiente; lejos de fuego, chispas, aceite y grasa</td><td>Carro anticaída sin invadir pasillos ni rutas de evacuación</td><td>NOM-016; NOM-027; ISO 10524-1 · Medicina indica; Enfermería/Terapia respiratoria administra; Mantenimiento resguarda</td></tr>
+<tr><td>Desfibrilador D3 (×1)</td><td>1.8 A para carga/operación; batería &gt; 100 descargas</td><td>No para descargar; el equipo de reanimación usa O₂ y BVM</td><td>Seco, limpio, IPX4, 0–45 °C</td><td>Central, junto al punto de reanimación, listo para trasladarse</td><td>NOM-027 B.6.2.1.3; IEC 60601-2-4 · Médico con SVA opera; Enfermería revisa; Biomédica mantiene</td></tr>
+<tr><td>Higiene de manos (×1)</td><td>0 A (Cambro / lavabo con grifería mecánica)</td><td>No requiere; agua de calidad sanitaria y drenaje</td><td>Piso seco, sin salpicar equipo biomédico</td><td>Entrada de la zona verde, accesible para Mantenimiento</td><td>NOM-027 B.1.1.10; NOM-045; NOM-127; NOM-087 · Enfermería e Infecciones establecen práctica; Mantenimiento asegura agua</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">5.6</span>Mapa de documentación por audiencia</h2>
+<p>Construido sobre el mapa de la Etapa 2; cada documento existe en el <a href="09-documentacion.html">capítulo 09</a> o en este portafolio.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Audiencia</th><th>Documentos que necesita</th><th>Dónde está</th></tr></thead>
+<tbody>
+<tr><td>Personal clínico de Urgencias (medicina y enfermería)</td><td>Protocolo de triaje MC-IITT y reclasificación; guía rápida del monitor; guía de oxígeno; ruta de derivación roja/amarilla; roles ante paro</td><td>Cap. 08 (F3); G-01, G-02, G-03</td></tr>
+<tr><td>Ingeniería Biomédica</td><td>Fichas y manuales, declaraciones de conformidad, registro sanitario, inventario, pruebas de seguridad eléctrica y de aceptación</td><td>Cap. 04, cap. 07; L-02 bitácora de turno</td></tr>
+<tr><td>Mantenimiento y Servicios Generales</td><td>Plano del área, cálculo eléctrico, circuito de alimentación, agua y drenaje, trazabilidad de cilindros, ruta de RPBI</td><td>Cap. 05; G-02; G-04</td></tr>
+<tr><td>Epidemiología y Prevención de Infecciones</td><td>Plan de limpieza de equipos y brazaletes; reposición de insumos de higiene por turno</td><td>G-04; carril M del diagrama</td></tr>
+<tr><td>TIC y Admisión</td><td>Acceso a SeuGea, formato de contingencia en papel, conciliación posterior</td><td>Cap. 08 (O2, O2b, X7)</td></tr>
+<tr><td>Comité de Emergencias / Comando de Incidentes</td><td>Criterios de activación y cierre, capacidad máxima, lista de liberación firmada, informe posevento</td><td>Cap. 08 (F1, F4); L-01</td></tr>
+</tbody></table></div>
