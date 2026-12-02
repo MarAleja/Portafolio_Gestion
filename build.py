@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 
 # ---- Datos generales (editar aquí) -------------------------------------------
-EQUIPO = "Equipo X"          # <- cambiar por el número real, p. ej. "Equipo 4"
+EQUIPO = "Equipo 2"
 GRUPO = "Gpo. 602"
 MATERIA = "BI2006B · Gestión y validación de tecnologías biomédicas"
 PROFESORA = "Profa. Anabel Saldierna Castro"
