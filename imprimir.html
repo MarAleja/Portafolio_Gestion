@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portafolio de Conversión Hospitalaria · Equipo X · versión imprimible</title>
+<meta name="description" content="Portafolio de Conversión Hospitalaria: Área temporal exterior de Urgencias ante un incidente con víctimas múltiples · Hospital General Dr. Manuel Gea González. BI2006B · Gestión y validación de tecnologías biomédicas.">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f6c'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body class="printable">
+<main class="content">
+<section class="chapter" id="index">
+
+<section class="cover">
+  <div class="kicker">BI2006B · Gestión y validación de tecnologías biomédicas · Etapa 3 · Del plan a la prueba</div>
+  <h1>Portafolio de Conversión Hospitalaria</h1>
+  <p class="lede">Estrategia de reconversión temporal de un sector exterior adyacente al Servicio de Urgencias del <strong>Hospital General Dr. Manuel Gea González</strong> (Ciudad de México) para recibir, clasificar y atender pacientes de prioridad verde durante un incidente con víctimas múltiples, como el derrumbe de un edificio.</p>
+  <div class="team"><div><b>Montserrat Hernández de la Concha</b><span>A01723722</span></div><div><b>Valentina Herrera Pacheco</b><span>A01753621</span></div><div><b>Blanca Kossethe Moreno Real</b><span>A01254056</span></div><div><b>María Alejandra León Suárez</b><span>A00842738</span></div></div>
+  <p class="small">Equipo X · Gpo. 602 · Profa. Anabel Saldierna Castro · Tecnológico de Monterrey, Campus Monterrey · 1 de diciembre de 2026</p>
+</section>
+
+<div class="triage" aria-label="Destino por prioridad de triaje">
+  <div class="r"><b>Rojo → sala de choque</b>Amenaza inmediata para la vida. Se traslada de inmediato a Urgencias permanente; el área exterior nunca lo retiene.</div>
+  <div class="y"><b>Amarillo → Urgencias / Anexo</b>Necesita tratamiento y vigilancia sin intervención inmediata. Pasa a las áreas permanentes con revaloración cada 5–10 min.</div>
+  <div class="g"><b>Verde → área temporal exterior</b>Camina y es de baja gravedad. Recibe valoración, curación, inmovilización u observación breve y egresa o se reclasifica.</div>
+</div>
+
+<h2><span class="sec">00.1</span>Resumen ejecutivo</h2>
+<p>El Servicio de Urgencias del Hospital Gea González ya opera por encima de su capacidad: de acuerdo con su Programa Institucional 2025–2030, las atenciones subieron de 82,751 en 2023 a 89,183 en 2024 (+7.7 %) y la ocupación hospitalaria pasó de 128.0 % a 149.7 %. Una llegada masiva de lesionados ocuparía en minutos los espacios disponibles y retrasaría la atención tanto de las víctimas como de los pacientes que ya estaban en el servicio.</p>
+<p>La estrategia no construye un segundo servicio de Urgencias. Habilita un <strong>área temporal exterior junto al acceso de Urgencias</strong>, sin bloquear el carril de ambulancias, donde se hace el re-triaje y la atención inicial de pacientes verdes con <strong>cuatro puestos de valoración</strong>, mientras los rojos y amarillos siguen el circuito permanente. El área opera bajo el mando, el personal, el expediente (SeuGea) y los protocolos del propio hospital y usa el algoritmo MC-IITT de la OMS para el triaje de víctimas múltiples.</p>
+
+<div class="grid g4">
+  <div class="stat"><div class="v">4 + 1</div><div class="l">puestos de valoración activos y un monitor de respaldo; escalable por fases hasta ~10 cubículos</div></div>
+  <div class="stat"><div class="v">4</div><div class="l">tecnologías seleccionadas tras comparar 12 modelos con criterios técnicos</div></div>
+  <div class="stat"><div class="v">6.3 A</div><div class="l">carga de placa estimada (5 monitores + desfibrilador) frente a un circuito típico de 15 A</div></div>
+  <div class="stat"><div class="v">F0–F4</div><div class="l">cinco fases, de la preparación previa al regreso a «listo», con 11 compuertas antes de recibir pacientes</div></div>
+</div>
+
+<h3>Selección final de tecnología</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología</th><th>Tipo</th><th class="num">Cant.</th><th>Selección final (1.ª prioridad)</th><th>Alternativa en orden</th></tr></thead>
+<tbody>
+<tr><td>Monitor de signos vitales spot-check (PANI, SpO₂, pulso, temperatura)</td><td><span class="tag blu">Monitoreo</span></td><td class="num">5</td><td><strong>Mindray VS 9</strong></td><td>2. Welch Allyn Connex Spot · 3. EDAN iM3 (no recomendado)</td></tr>
+<tr><td>Fuente portátil de oxígeno medicinal con regulador y flujómetro</td><td><span class="tag red">Soporte vital</span></td><td class="num">2</td><td><strong>Cilindro de aluminio tamaño E</strong> (referencia Catalina ME, ≈680 L)</td><td>2. Tamaño M9 solo para traslado corto · 3. M6 descartado</td></tr>
+<tr><td>Desfibrilador manual bifásico con monitor</td><td><span class="tag red">Soporte vital</span></td><td class="num">1</td><td><strong>Mindray BeneHeart D3</strong></td><td>2. ZOLL R Series ALS · 3. Philips Efficia DFM100</td></tr>
+<tr><td>Estación clínica de higiene de manos</td><td><span class="tag">Infraestructura</span></td><td class="num">1</td><td><strong>Lavabo clínico fijo</strong>; sin plomería: <strong>Cambro MHWS18</strong></td><td>2. PolyJohn Bravo (fase de escalamiento) · 3. MONSAM HWS-009S</td></tr>
+</tbody></table></div>
+<p class="small">Justificación completa en el <a href="04-evaluacion-tecnologia.html">capítulo 04</a>. Los equipos de respaldo sin energía (4 kits de esfigmomanómetro y estetoscopio, 2 termómetros, 2 BVM con reservorio) se conservan del plan de la Etapa 2 dentro del kit del área.</p>
+
+<h2><span class="sec">00.2</span>Cómo usar este portafolio</h2>
+<p>El portafolio está organizado como un manual técnico: cada capítulo responde una pregunta concreta y se puede consultar sin leer los anteriores. Quien vaya a ejecutar la conversión puede ir directo a lo que necesita:</p>
+<div class="grid g3">
+  <a class="card" href="04-evaluacion-tecnologia.html"><div class="k">Cap. 04 · Paso 3.1</div><div class="t">¿Qué comprar?</div><div class="d">Tablas comparativas de 12 modelos y selección final con orden de prioridad.</div></a>
+  <a class="card" href="05-infraestructura.html"><div class="k">Cap. 05 · Paso 3.2</div><div class="t">¿Qué instalar?</div><div class="d">Energía, oxígeno, agua, ambiente, distribución y matriz de ingenierías.</div></a>
+  <a class="card" href="09-documentacion.html"><div class="k">Cap. 09 · Paso 3.6</div><div class="t">¿En qué capacitar?</div><div class="d">Guías rápidas imprimibles por tecnología y lista de liberación preapertura.</div></a>
+  <a class="card" href="08-diagrama-conversion.html"><div class="k">Cap. 08 · Paso 3.5</div><div class="t">¿En qué orden?</div><div class="d">Diagrama F0–F4 con responsables, normas y compuertas de seguridad.</div></a>
+  <a class="card" href="07-cumplimiento.html"><div class="k">Cap. 07 · Paso 3.4</div><div class="t">¿Cumple la normativa?</div><div class="d">18 regulaciones verificadas, con numeral, forma de cumplimiento y conflictos.</div></a>
+  <a class="card" href="03-evolucion.html"><div class="k">Cap. 03</div><div class="t">¿Por qué así?</div><div class="d">Qué cambió del plan de la Etapa 2 a la estrategia final y por qué.</div></a>
+</div>
+
+<h3>Organización del portafolio (paso 3.7)</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Cap.</th><th>Contenido</th><th>Origen</th><th>Audiencia principal</th></tr></thead>
+<tbody>
+<tr><td class="mono">01</td><td><a href="01-diagnostico.html">Diagnóstico y problema validado</a></td><td>Etapa 1</td><td>Dirección, Comité de Emergencias</td></tr>
+<tr><td class="mono">02</td><td><a href="02-plan-tecnologico.html">Plan tecnológico</a></td><td>Etapa 2</td><td>Ingeniería Biomédica, Jefatura de Urgencias</td></tr>
+<tr><td class="mono">03</td><td><a href="03-evolucion.html">Del plan a la estrategia final</a></td><td>Etapas 2 → 3</td><td>Todo lector</td></tr>
+<tr><td class="mono">04</td><td><a href="04-evaluacion-tecnologia.html">Evaluación y selección de tecnología</a></td><td>3.1</td><td>Ingeniería Biomédica, Compras</td></tr>
+<tr><td class="mono">05</td><td><a href="05-infraestructura.html">Infraestructura y documentación</a></td><td>3.2 + Actividad de Módulo 4</td><td>Mantenimiento, Servicios Generales, TIC</td></tr>
+<tr><td class="mono">06</td><td><a href="06-entrevista.html">Entrevista de validación</a></td><td>3.3</td><td>Todo lector</td></tr>
+<tr><td class="mono">07</td><td><a href="07-cumplimiento.html">Cumplimiento regulatorio</a></td><td>3.4</td><td>Calidad, Ingeniería Biomédica, Jurídico</td></tr>
+<tr><td class="mono">08</td><td><a href="08-diagrama-conversion.html">Diagrama de flujo de conversión</a></td><td>3.5</td><td>Comando de Incidentes, todo el personal</td></tr>
+<tr><td class="mono">09</td><td><a href="09-documentacion.html">Documentación de conversión</a></td><td>3.6</td><td>Enfermería, Medicina, Biomédica, Limpieza</td></tr>
+<tr><td class="mono">10</td><td><a href="10-bitacora-ia.html">Bitácora de uso de IA</a></td><td>3.8 (desde Etapa 1)</td><td>Evaluadores</td></tr>
+<tr><td class="mono">11</td><td><a href="11-referencias.html">Referencias APA</a></td><td>Etapas 1–3</td><td>Evaluadores</td></tr>
+<tr><td class="mono">12</td><td><a href="12-anexos.html">Anexos y evidencias</a></td><td>Entregables del curso</td><td>Evaluadores</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">00.3</span>Alcance y estado del documento</h2>
+<div class="grid g2">
+  <div class="card"><h4>Incluye</h4><ul>
+    <li>Re-triaje MC-IITT, valoración con signos vitales, curación menor, inmovilización, analgesia, hidratación oral y observación breve de pacientes verdes.</li>
+    <li>Respuesta inicial al deterioro (oxígeno, BVM, desfibrilación por personal con SVA) mientras se traslada a la sala de choque.</li>
+    <li>Preparación previa, habilitación, operación, desactivación y regreso a «listo» del área.</li>
+  </ul></div>
+  <div class="card"><h4>Excluye</h4><ul>
+    <li>Hospitalización, cirugía, ventilación mecánica continua y tratamiento definitivo de pacientes críticos.</li>
+    <li>Esterilización de instrumental (la conserva el servicio institucional).</li>
+    <li>Estancias mayores a 12 h (NOM-027, num. 5.6).</li>
+  </ul></div>
+</div>
+<div class="callout warn"><span class="ttl">Estado: propuesta de ingeniería lista para validación institucional</span>
+<p>Este documento es una estrategia académica completa y verificada contra la normativa, no un acta de habilitación. Antes de abrir el área real se requieren las evidencias que el propio proceso exige (dictamen del sitio, medición eléctrica, registro sanitario de los modelos comprados, pruebas de aceptación y simulacro). Esas condiciones están integradas como compuertas en el <a href="08-diagrama-conversion.html">diagrama</a> y en la <a href="09-documentacion.html#preapertura">lista de liberación preapertura</a>.</p></div>
+
+</section><section class="chapter"><header class="page-head"><div class="meta"><span class="chap">Índice</span></div><h1>Contenido del portafolio</h1>
+<p class="lede">Versión imprimible del sitio web. Cada capítulo corresponde a una página del sitio y a un paso de la guía de la Etapa 3.</p></header>
+<div class="table-wrap"><table><thead><tr><th>Cap.</th><th>Contenido</th><th>Paso</th></tr></thead><tbody><tr><td class='mono'>00</td><td>Portada, organización y guía de uso</td><td>3.7</td></tr><tr><td class='mono'>01</td><td>Diagnóstico y problema validado</td><td>Etapa 1</td></tr><tr><td class='mono'>02</td><td>Plan tecnológico</td><td>Etapa 2</td></tr><tr><td class='mono'>03</td><td>Del plan a la estrategia final: qué cambió y por qué</td><td>Etapa 2 → 3</td></tr><tr><td class='mono'>04</td><td>Evaluación y selección final de tecnología</td><td>Paso 3.1</td></tr><tr><td class='mono'>05</td><td>Necesidades de infraestructura y documentación</td><td>Paso 3.2</td></tr><tr><td class='mono'>06</td><td>Entrevista de validación</td><td>Paso 3.3</td></tr><tr><td class='mono'>07</td><td>Verificación de cumplimiento regulatorio</td><td>Paso 3.4</td></tr><tr><td class='mono'>08</td><td>Diagrama de flujo de conversión</td><td>Paso 3.5</td></tr><tr><td class='mono'>09</td><td>Documentación de conversión</td><td>Paso 3.6</td></tr><tr><td class='mono'>10</td><td>Bitácora de uso de IA</td><td>Paso 3.8</td></tr><tr><td class='mono'>11</td><td>Referencias</td><td>APA</td></tr><tr><td class='mono'>12</td><td>Anexos y evidencias del curso</td><td>Anexos</td></tr></tbody></table></div></section><section class="chapter" id="01-diagnostico">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 01</span><span>Etapa 1</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Diagnóstico y problema validado</h1>
+  <p class="lede">De dónde parte la estrategia: la contingencia, el área, el estado actual del Servicio de Urgencias del Hospital Gea González y el problema validado con una profesional.</p>
+</header>
+<h2><span class="sec">1.1</span>Contingencia seleccionada</h2>
+<p><strong>Aumento de la capacidad instalada por un incidente con víctimas múltiples (IVM).</strong> El escenario es el derrumbe de un edificio cercano que envía al hospital, en poco tiempo, un número de lesionados mayor al que el servicio absorbe de forma habitual. La OMS define el IVM como un aumento súbito de pacientes que rebasa los recursos médicos disponibles; en esa situación el objetivo deja de ser cada paciente aislado y pasa a ser organizar el triaje, los recursos y el flujo para beneficiar al mayor número de personas.</p>
+<p>Las lesiones esperadas van desde heridas y fracturas menores hasta politrauma que requiere estabilización, cirugía o terapia intensiva; por eso no todos los pacientes usan los mismos recursos ni deben ir al mismo espacio.</p>
+<div class="callout"><span class="ttl">Delimitación</span><p>Se asume que el hospital sigue operativo y recibe a las víctimas. Si el evento fuera un sismo que también dañara al hospital, primero se verifica que las áreas sean seguras (Programa Hospital Seguro); esa verificación es la primera compuerta de la fase F2 del <a href="08-diagrama-conversion.html">diagrama</a>.</p></div>
+
+<h2><span class="sec">1.2</span>Área y hospital</h2>
+<p><strong>Área clínica: Servicio de Urgencias</strong>, principal punto de entrada de los lesionados. Ahí se recibe, se prioriza, se valora, se estabiliza y se decide el destino del paciente (observación, hospitalización, cirugía, terapia intensiva, traslado o alta).</p>
+<p><strong>Hospital: Hospital General Dr. Manuel Gea González</strong> (Ciudad de México), organismo público descentralizado de la Secretaría de Salud y centro de referencia nacional. Se eligió por la cantidad de información institucional pública y porque su situación justifica el problema:</p>
+<div class="grid g3">
+  <div class="stat"><div class="v">+7.7 %</div><div class="l">atenciones en Urgencias: 82,751 (2023) → 89,183 (2024)</div></div>
+  <div class="stat"><div class="v">149.7 %</div><div class="l">ocupación hospitalaria en 2024 (128.0 % en 2023)</div></div>
+  <div class="stat"><div class="v">12 camas</div><div class="l">del Anexo de Urgencias (enero 2024), ya rebasado según el informe 2025</div></div>
+</div>
+<p>El hospital ya adaptó su espacio ante un desastre: tras el sismo del 19 de septiembre de 2017 reubicó servicios y, entre finales de 2018 y enero de 2019, abrió nuevas instalaciones de Urgencias con preconsulta, urgencias de adultos, ginecoobstetricia, pediatría, choque e imagenología.</p>
+
+<h2><span class="sec">1.3</span>Estado actual del Servicio de Urgencias</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Aspecto</th><th>Situación documentada en el Gea González</th><th>Referencia normativa</th></tr></thead>
+<tbody>
+<tr><td>Funcionamiento y triaje</td><td>Opera 24/7 con triaje estructurado NEWS; reingeniería de Urgencias en 2025 (recepción, clasificación, atención, hospitalización, egreso) y códigos Infarto, Mater, Trauma/ERIT y Fractura.</td><td>NOM-027-SSA3-2013</td></tr>
+<tr><td>Capacidad física</td><td>Anexo de 12 camas y nueva sala de espera (2024); el informe de autoevaluación 2025 reporta que la demanda volvió a superar la capacidad, sobre todo por pacientes traumatológicos referidos.</td><td>NOM-027</td></tr>
+<tr><td>Atención de críticos</td><td>Departamento de Choque dentro de Urgencias; la NOM-027 exige sala de choque con carro rojo, desfibrilador-monitor, vía aérea, oxígeno y monitoreo.</td><td>NOM-027, Apéndice B</td></tr>
+<tr><td>Diagnóstico e imagen</td><td>Ultrasonido, fluoroscopia, arco en C dentro de Urgencias y RIS/PACS.</td><td>NOM-027</td></tr>
+<tr><td>Electricidad y gases</td><td>Requisitos de fuentes normal y de emergencia; prohibición de extensiones convencionales y receptáculos múltiples para equipo electromédico; centrales y redes de gases.</td><td>NOM-016-SSA3-2012</td></tr>
+<tr><td>Mantenimiento</td><td>El informe 2025 reconoce falta de mantenimiento en algunos equipos. DGMoSS pide iniciar la gestión de equipo con un diagnóstico situacional.</td><td>NOM-016; DGMoSS</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">1.4</span>Requisitos de la conversión</h2>
+<p>La OMS recomienda identificar con anticipación las áreas de triaje y atención para un IVM: el primer triaje en la entrada (de preferencia fuera del edificio), la zona roja dentro de Urgencias, la amarilla dentro o muy cerca y la verde separada para descongestionar. La Facility Guidelines Institute (FGI) describe la conversión de áreas exteriores, carpas y módulos como estrategia de <em>surge capacity</em>. De ahí sale la decisión central: <strong>llegada → triaje exterior → clasificación → área correspondiente</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Referencia</th><th>Tipo</th><th>Qué aporta a la conversión</th></tr></thead>
+<tbody>
+<tr><td>NOM-027-SSA3-2013</td><td>Nacional, obligatoria</td><td>Funcionamiento de Urgencias, triaje, espacios y equipamiento</td></tr>
+<tr><td>NOM-016-SSA3-2012</td><td>Nacional, obligatoria</td><td>Infraestructura, electricidad, gases medicinales y mantenimiento</td></tr>
+<tr><td>MOCEBPASS (Consejo de Salubridad General)</td><td>Nacional, certificación</td><td>Gestión de riesgos, seguridad del paciente, continuidad de servicios</td></tr>
+<tr><td>Programa Hospital Seguro</td><td>Nacional</td><td>Zonas seguras y preparación ante desastres</td></tr>
+<tr><td>DGMoSS · Gestión de equipo médico</td><td>Referencia técnica nacional</td><td>Diagnóstico, planeación, instalación y operación segura del equipo</td></tr>
+<tr><td>OMS · Mass Casualty Management / IITT</td><td>Internacional</td><td>Triaje y zonas rojo/amarillo/verde en IVM</td></tr>
+<tr><td>FGI · Emergency conditions</td><td>Internacional</td><td>Capacidad de refuerzo, áreas exteriores y temporales</td></tr>
+</tbody></table></div>
+<p>Condiciones del sector exterior: no bloquear el acceso ni la maniobra de ambulancias, permitir camillas y sillas de ruedas, entrada y salida identificadas, divisible por funciones, protegido de lluvia y sol, señalizable, con ruta corta a Urgencias y sin interferir con rutas de evacuación.</p>
+
+<h2><span class="sec">1.5</span>Diagnóstico: brechas identificadas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Brecha</th><th>Evidencia actual</th><th>Qué se necesita</th><th>Dónde se resuelve</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Capacidad física limitada</td><td>El Gea reconoce sobresaturación</td><td>Zona adicional identificada con anticipación</td><td>Cap. 05, F0.4</td></tr>
+<tr><td>2</td><td>Triaje habitual vs. triaje de IVM</td><td>Usa NEWS en operación ordinaria</td><td>Proceso para afluencia masiva y criterios de activación</td><td>F1, F3 (MC-IITT)</td></tr>
+<tr><td>3</td><td>Área exterior no caracterizada</td><td>Existe explanada, sin dimensiones clínicas útiles</td><td>Superficie, rutas y accesos sin afectar ambulancias</td><td>F0.4, H2–H4</td></tr>
+<tr><td>4</td><td>Infraestructura temporal no comprobada</td><td>Sin evidencia de energía, respaldo y oxígeno en el sector</td><td>Capacidad eléctrica, iluminación, oxígeno</td><td>Cap. 05, H5–H7</td></tr>
+<tr><td>5</td><td>Equipo para despliegue desconocido</td><td>No hay inventario público de equipo transportable</td><td>Inventario, estado y posibilidad de traslado</td><td>Cap. 04, F0.1–F0.3</td></tr>
+<tr><td>6</td><td>Recursos humanos limitados</td><td>Sobrecarga de enfermería reportada</td><td>Plan de distribución y activación de personal</td><td>A3, H11–H12</td></tr>
+<tr><td>7</td><td>Flujo de pacientes</td><td>Diseñado para la demanda cotidiana</td><td>Entrada única, triaje exterior, rutas por color</td><td>H4, F3</td></tr>
+<tr><td>8</td><td>Activación de la conversión</td><td>No hay umbral público de activación IVM</td><td>Quién activa, cuándo y cómo se desactiva</td><td>F1, F4</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">1.6</span>Declaración del problema</h2>
+<div class="callout red"><p>Ante un incidente con víctimas múltiples, la capacidad física y operativa del Servicio de Urgencias del Hospital General Dr. Manuel Gea González puede ser insuficiente para recibir, clasificar y atender de forma inicial un aumento repentino de pacientes sin afectar el funcionamiento normal del servicio, lo que puede retrasar la atención tanto de las víctimas como de los pacientes que ya se encontraban en Urgencias.</p></div>
+<p>La lectura del capítulo 11, sobre ingeniería clínica y preparación ante desastres, de <em>Clinical Engineering: From Devices to Systems</em> (Miniati et al., 2016), confirmó que la respuesta a desastres exige gestionar tecnología médica e infraestructura (riesgos, inventarios, mantenimiento y respaldo de servicios esenciales) además del personal, que es justo el ámbito de Ingeniería Biomédica en esta estrategia.</p>
+
+<h2><span class="sec">1.7</span>Validación del problema</h2>
+<p>Se entrevistó a <strong>María Luisa Aguilar</strong>, trabajadora social del Hospital Rafael Hernández (Chiriquí, Panamá), con preguntas abiertas y dos preguntas en escala 1–5.</p>
+<div class="grid g2">
+  <div class="stat"><div class="v">4 / 5</div><div class="l">factibilidad de preparar con anticipación un espacio, listado de equipo y documentación para activarlo en una emergencia</div></div>
+  <div class="stat"><div class="v">4 / 5</div><div class="l">importancia de que un hospital tenga un plan para aumentar temporalmente la capacidad de Urgencias</div></div>
+</div>
+<p>La entrevistada confirmó que Urgencias se satura, que un derrumbe rebasaría la capacidad habitual, que el triaje es el primer mecanismo de respuesta y que su hospital ya habilitó espacios extraordinarios (pandemia y otros eventos). No dio la máxima calificación por un factor humano: bajo presión el personal puede no seguir el plan. Esa observación es la razón por la que la estrategia final define roles con tarjetas de acción, un <em>briefing</em> obligatorio antes de abrir (H12) y simulacros anuales (F0.5).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Brecha</th><th>Resultado de la validación</th></tr></thead>
+<tbody>
+<tr><td>Capacidad física insuficiente</td><td><span class="m m-ok">Validada</span></td></tr>
+<tr><td>Necesidad de triaje para IVM</td><td><span class="m m-ok">Validada</span></td></tr>
+<tr><td>Necesidad de espacio temporal</td><td><span class="m m-ok">Validada</span></td></tr>
+<tr><td>Recursos humanos limitados</td><td><span class="m m-ok">Validada</span></td></tr>
+<tr><td>Necesidad de plan de activación</td><td><span class="m m-ok">Validada</span></td></tr>
+<tr><td>Equipo específico requerido</td><td><span class="m m-nd">No abordada</span> → validada en Etapa 3 con Ingeniería Biomédica (<a href="06-entrevista.html">cap. 06</a>)</td></tr>
+<tr><td>Infraestructura eléctrica, gases y soporte técnico</td><td><span class="m m-nd">No abordada</span> → validada en Etapa 3 (<a href="06-entrevista.html">cap. 06</a>)</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">1.8</span>Objetivos SMART y planeación</h2>
+<p><strong>General:</strong> diseñar para la semana 17 una estrategia de expansión temporal del Servicio de Urgencias del Hospital Gea González para responder a un IVM, mediante la caracterización de un sector exterior adyacente, la definición del flujo de pacientes y la identificación de los requisitos mínimos de infraestructura, tecnología y seguridad.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Objetivo específico</th><th>Plazo</th><th>Cumplimiento</th></tr></thead>
+<tbody>
+<tr><td>Evaluar el sector exterior (superficie, cercanía, ambulancias, accesibilidad, electricidad, iluminación, gases, comunicación, seguridad)</td><td>Semana 8</td><td><a href="02-plan-tecnologico.html#croquis">Croquis Etapa 2</a>; <a href="05-infraestructura.html">cap. 05</a></td></tr>
+<tr><td>Definir categorías y capacidades de equipo sin seleccionar marcas</td><td>Semana 10</td><td><a href="02-plan-tecnologico.html">Cap. 02</a></td></tr>
+<tr><td>Diseñar un flujo unidireccional rojo/amarillo/verde que mantenga libre la circulación de ambulancias</td><td>Semana 12</td><td><a href="08-diagrama-conversion.html">Cap. 08, F3</a></td></tr>
+<tr><td>Elaborar el protocolo de activación, operación y desactivación con responsables, tecnología, infraestructura y seguridad</td><td>Semana 17</td><td><a href="08-diagrama-conversion.html">Cap. 08</a> y <a href="09-documentacion.html">cap. 09</a></td></tr>
+</tbody></table></div>
+<figure><img src="assets/img/gantt-etapa1.jpg" alt="Diagrama de Gantt de las tareas del proyecto por semana y por integrante" loading="lazy"><figcaption>Figura 1.1. Diagrama de Gantt de la Etapa 1 (semanas 1–10). Colores por integrante: Montserrat (naranja), Valentina (verde), María Alejandra (morado), Blanca (rosa).</figcaption></figure>
+
+</section><section class="chapter" id="02-plan-tecnologico">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 02</span><span>Etapa 2</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Plan tecnológico</h1>
+  <p class="lede">Cómo la brecha de la Etapa 1 se tradujo en categorías de tecnología, requisitos regulatorios preliminares, croquis del área y mapa de documentación.</p>
+</header>
+<p>La Etapa 2 delimitó el alcance al <strong>módulo de recepción, control y triaje</strong>: un área temporal exterior con cuatro puestos de valoración para pacientes de prioridad verde, sin crear un sistema paralelo al triaje institucional. Quedaron fuera la sala de choque, la observación prolongada y los pacientes rojos, que siguen el circuito habitual. Todo el análisis se hizo a nivel de categoría; la selección de marca y modelo es el <a href="04-evaluacion-tecnologia.html">capítulo 04</a>.</p>
+
+<h2><span class="sec">2.1</span>Tecnologías identificadas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología</th><th>Tipo</th><th>Clase sanitaria tentativa</th><th class="num">Cant.</th><th>Brecha que atiende</th></tr></thead>
+<tbody>
+<tr><td>Monitor de signos vitales spot-check (PANI, SpO₂, FC, temperatura)</td><td>Monitoreo</td><td>II</td><td class="num">5 (4+1)</td><td>Clasificar rápido un aumento de pacientes en un área sin equipo</td></tr>
+<tr><td>Esfigmomanómetro aneroide + estetoscopio</td><td>Monitoreo</td><td>I</td><td class="num">4 kits</td><td>Continuidad si falla un monitor o la energía</td></tr>
+<tr><td>Termómetro clínico independiente</td><td>Monitoreo</td><td>I–II</td><td class="num">2</td><td>Evitar cuello de botella en la toma de temperatura</td></tr>
+<tr><td>Báscula con estadímetro</td><td>Monitoreo</td><td>I</td><td class="num">1</td><td>Somatometría sin reingresar al circuito habitual</td></tr>
+<tr><td>Estuche de diagnóstico · lámpara de exploración</td><td>Monitoreo</td><td>I</td><td class="num">2 · 2</td><td>Exploración básica con iluminación variable</td></tr>
+<tr><td>Fuente portátil de O₂ con regulador/flujómetro</td><td>Soporte vital</td><td>II (regulador)</td><td class="num">2</td><td>El sector exterior no tiene toma de la red de gases</td></tr>
+<tr><td>BVM con reservorio</td><td>Soporte vital</td><td>II</td><td class="num">2</td><td>Ventilar mientras llega el equipo avanzado</td></tr>
+<tr><td>DEA</td><td>Soporte vital</td><td>III</td><td class="num">1</td><td>Desfibrilación temprana lejos de la sala de choque</td></tr>
+<tr><td>Estaciones de registro con acceso a SeuGea + UPS + conectividad</td><td>Infraestructura</td><td>No son dispositivos médicos</td><td class="num">2</td><td>Trazabilidad e identificación de pacientes</td></tr>
+<tr><td>Camillas, sillas de ruedas, sillas de espera, divisores</td><td>Infraestructura</td><td>I / mobiliario</td><td class="num">2 · 4 · 8 · 4</td><td>Movilidad, espera y privacidad</td></tr>
+<tr><td>Higiene de manos, contenedores RPBI, iluminación, distribución eléctrica, radios</td><td>Infraestructura</td><td>—</td><td class="num">según área</td><td>Operación segura de un espacio no diseñado como clínico</td></tr>
+</tbody></table></div>
+<p>Las cuatro tecnologías elegidas para estudiar a profundidad en la Etapa 2 fueron el monitor spot-check, la fuente portátil de oxígeno, el DEA y la estación de registro SeuGea. Dos de ellas cambiaron en la Etapa 3; el motivo está en el <a href="03-evolucion.html">capítulo 03</a>.</p>
+
+<h3>Alternativas tecnológicas descartadas</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Necesidad</th><th>Opción elegida</th><th>Alternativa</th><th>Decisión</th></tr></thead>
+<tbody>
+<tr><td>Toma rápida de signos vitales</td><td>Monitor integrado spot-check</td><td>Dispositivos separados (PANI, SpO₂, termómetro)</td><td>Estrategia híbrida: monitor integrado por puesto + kit manual de respaldo (comparación completa en la Actividad de Módulo 3)</td></tr>
+<tr><td>Oxígeno en el exterior</td><td>Cilindros portátiles con regulador</td><td>Extensión temporal de la red fija</td><td>Cilindros: más rápidos y móviles; la red fija requiere obra y validación</td></tr>
+<tr><td>Registro clínico</td><td>Sistema institucional (SeuGea)</td><td>Solo papel</td><td>Digital como principal + formato en papel para caída de red</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">2.2</span>Requisitos regulatorios preliminares</h2>
+<p>La Etapa 2 identificó la normativa que afecta la operación de cada categoría. Esta lista se verificó numeral por numeral en la Etapa 3 (<a href="07-cumplimiento.html">capítulo 07</a>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología</th><th>Nacional</th><th>Internacional</th><th>Control antes de uso</th></tr></thead>
+<tbody>
+<tr><td>Monitor de signos vitales</td><td>NOM-027; NOM-016; MOCEBPASS 25/38</td><td>IEC 60601-1, 60601-1-2, 80601-2-30, 80601-2-49; ISO 80601-2-61</td><td>Prueba funcional, batería, brazaletes, alarmas, limpieza</td></tr>
+<tr><td>Termómetro / kit manual</td><td>NOM-027; MOCEBPASS 25/38</td><td>ISO 80601-2-56; ISO 81060-1</td><td>Manómetro sin daño, calibración vigente</td></tr>
+<tr><td>Oxígeno portátil</td><td>NOM-027; NOM-016; MOCEBPASS 27/38</td><td>ISO 10524-1</td><td>Cilindro identificado, presión, sujeción, sin fugas</td></tr>
+<tr><td>BVM</td><td>NOM-027</td><td>ISO 10651-4:2023</td><td>Válvulas, bolsa, talla de mascarilla, reservorio</td></tr>
+<tr><td>DEA</td><td>NOM-027</td><td>IEC 60601-2-4</td><td>Autoprueba, batería y electrodos vigentes</td></tr>
+<tr><td>Estaciones SeuGea</td><td>NOM-004; NOM-024; MOCEBPASS</td><td>Políticas de ciberseguridad</td><td>Acceso autorizado, dos identificadores, plan de caída</td></tr>
+<tr><td>UPS / distribución eléctrica</td><td>NOM-016; NOM-001-SEDE; MOCEBPASS 27/38</td><td>IEC 62040-1, 62040-3</td><td>Clasificación VFI o VI declarada</td></tr>
+</tbody></table></div>
+<p>Estándares MOCEBPASS vinculados: <strong>2/23</strong> priorización clínica; <strong>25/38</strong> gestión integral del equipo médico; <strong>27/38</strong> servicios prioritarios (agua, energía, gases, datos); <strong>9/24</strong> emergencias externas; <strong>27/31</strong> reanimación; identificación segura del paciente con dos identificadores.</p>
+
+<h2><span class="sec">2.3</span>Diagnóstico de necesidades tecnológicas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Categoría</th><th>Problema frecuente</th><th>Cómo se previene</th></tr></thead>
+<tbody>
+<tr><td>Monitor / PANI</td><td>Artefacto por movimiento, brazalete incorrecto, batería degradada</td><td>Tallas de brazalete, indicador de calidad de señal, respaldo manual, prueba de preuso</td></tr>
+<tr><td>SpO₂</td><td>Lectura inestable por movimiento, mala perfusión, esmalte o luz ambiental</td><td>Sensor adecuado, capacitación, confirmar clínicamente valores incongruentes</td></tr>
+<tr><td>Oxígeno portátil</td><td>Cilindro descargado, caída, fuga, agotamiento sin reposición</td><td>Sujeción, bitácora de presión, reserva mínima, responsable de reposición</td></tr>
+<tr><td>BVM</td><td>Sellado deficiente, válvula bloqueada, talla incorrecta</td><td>Tallas, prueba del dispositivo, personal con SVB</td></tr>
+<tr><td>Desfibrilación</td><td>Batería agotada, electrodos vencidos, alarma de autoprueba ignorada</td><td>Checklist diario y de activación, señalización, responsable</td></tr>
+<tr><td>Registro / red</td><td>Caída de Wi-Fi, credenciales no habilitadas, doble registro</td><td>Prueba previa, acceso preautorizado, formato de contingencia</td></tr>
+<tr><td>Área temporal</td><td>Cables expuestos, humedad, calor, mala iluminación, sin privacidad</td><td>Distribución eléctrica protegida, cubierta, canalización, divisores</td></tr>
+</tbody></table></div>
+<p>La estimación preliminar de costos (septiembre–octubre 2026, referencias de compras públicas) situó el equipo cotizado entre <strong>$428,400 y $840,000 MXN</strong>. Se usó solo para confirmar factibilidad; la Etapa 3 seleccionó con criterios exclusivamente técnicos.</p>
+
+<h2 id="croquis"><span class="sec">2.4</span>Croquis del área y mapa de documentación</h2>
+<figure><a href="assets/img/croquis-etapa2.jpg" target="_blank" rel="noopener"><img src="assets/img/croquis-etapa2.jpg" alt="Croquis a mano del área temporal en el estacionamiento junto a Urgencias: acceso, recepción, sala de espera, cuatro cubículos de triaje, observación, equipo médico y circulación de ambulancias" loading="lazy"></a>
+<figcaption>Figura 2.1. Croquis conceptual de la Etapa 2: acceso único, recepción, sala de espera, cuatro cubículos de triaje, observación, resguardo de equipo médico (E.M.) y carril de ambulancias libre. En la estrategia final el DEA dibujado se sustituye por el desfibrilador con monitor y se agrega la estación de higiene de manos a la entrada de la zona verde (ver <a href="05-infraestructura.html#distribucion">distribución final</a>).</figcaption></figure>
+<div class="table-wrap"><table>
+<thead><tr><th>Documento (Etapa 2)</th><th>Contenido</th><th>Responsable</th><th>Desarrollado en</th></tr></thead>
+<tbody>
+<tr><td>Plan de activación y distribución</td><td>Criterios para activar/desactivar, plano, puestos, circulación, roles</td><td>Jefatura de Urgencias, Protección Civil, Infraestructura</td><td>Cap. 08 (F1, F2, F4)</td></tr>
+<tr><td>Inventario y lista de verificación de equipo</td><td>Estado, mantenimiento, baterías, cilindros, sensores</td><td>Ingeniería Biomédica, Enfermería</td><td>Cap. 09 (G-01 a G-04, L-01)</td></tr>
+<tr><td>Protocolo de triaje y atención inicial</td><td>Clasificación, signos vitales, deterioro, traslado, uso de O₂ y desfibrilador</td><td>Médicos y Enfermería</td><td>Cap. 08 (F3)</td></tr>
+<tr><td>Identificación y registro de pacientes</td><td>Dos identificadores, SeuGea, formato en papel</td><td>Admisión, TIC</td><td>Cap. 08 (O2, O2b, X7)</td></tr>
+<tr><td>Plan de seguridad y continuidad</td><td>Energía, conectividad, higiene, RPBI, cilindros, clima, fallas</td><td>Biomédica, Infraestructura, TIC, Infecciones</td><td>Cap. 05 y cap. 09</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="03-evolucion">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 03</span><span>Etapa 2 → 3</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Del plan a la estrategia final: qué cambió y por qué</h1>
+  <p class="lede">Trazabilidad de cada decisión que se corrigió entre el plan de la Etapa 2 y la estrategia final, para que no queden contradicciones entre etapas.</p>
+</header>
+<p>Este capítulo existe para que el lector no encuentre contradicciones entre etapas: cada vez que la estrategia final se aparta del plan de la Etapa 2, aquí se dice qué cambió, por qué y qué evidencia lo motivó.</p>
+
+<h2><span class="sec">3.1</span>Lo que se mantuvo</h2>
+<div class="grid g3">
+  <div class="card"><h4>Problema y área</h4><p>Mismo hospital, misma contingencia (IVM por derrumbe) y mismo problema validado en la Etapa 1.</p></div>
+  <div class="card"><h4>Alcance clínico</h4><p>Área exterior para pacientes verdes; rojos y amarillos al circuito permanente. No es una segunda sala de choque.</p></div>
+  <div class="card"><h4>Dimensionamiento base</h4><p>4 puestos, 5 monitores (4+1), 2 fuentes de O₂, kits manuales y BVM como respaldo sin energía.</p></div>
+</div>
+
+<h2><span class="sec">3.2</span>Lo que cambió</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Plan Etapa 2</th><th>Estrategia final Etapa 3</th><th>Por qué cambió</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>DEA</strong> como tecnología de desfibrilación</td><td><strong>Desfibrilador manual bifásico con monitor</strong> (Mindray BeneHeart D3, que conserva modo DEA)</td><td>El área está integrada a un hospital con personal de soporte vital avanzado. La NOM-027 (Ap. B.6.2.1.3) incluye el desfibrilador con monitor en el carro rojo; el equipo manual permite leer el ritmo, cardioversión sincronizada y marcapasos. El modo DEA del modelo elegido permite que el personal con soporte vital básico también lo use.</td></tr>
+<tr><td>2</td><td><strong>Estación de registro SeuGea</strong> como cuarta tecnología</td><td><strong>Estación clínica de higiene de manos</strong> como cuarta tecnología; SeuGea se conserva como infraestructura institucional</td><td>SeuGea ya existe en el hospital y no es un dispositivo a adquirir. En cambio, el sector exterior no tiene plomería y la higiene de manos es condición para atender (NOM-027, Ap. B.1.1.10; NOM-045; Acción Esencial 5). El registro se garantiza con las terminales institucionales y el formato en papel (pasos O2b y X7).</td></tr>
+<tr><td>3</td><td>4 puestos fijos</td><td>Base de 4 puestos + <strong>plan de escalamiento por fases hasta ~10 cubículos</strong></td><td>El entrevistado (Ing. Biomédico) consideró que 4 puestos son pocos porque no se sabe cuántos pacientes llegarán. El escalamiento exige un segundo circuito eléctrico y una segunda estación de higiene (<a href="05-infraestructura.html#escalamiento">cap. 05</a>).</td></tr>
+<tr><td>4</td><td>Carga eléctrica supuesta: 100 VA por monitor (≈0.79 A)</td><td>Corriente de placa de los modelos evaluados: VS 9 0.9 A, iM3 0.7 A, D3 1.8 A</td><td>El supuesto de la Actividad de Módulo 4 se sustituyó por datos de las fichas técnicas, como la propia actividad pedía.</td></tr>
+<tr><td>5</td><td>Proceso de 45 pasos que iniciaba con la alerta</td><td>Diagrama de <strong>cinco fases (F0–F4) y un carril paralelo (M)</strong>, empezando con preparación previa</td><td>El entrevistado señaló que los hospitales rara vez guardan carpas y que el tiempo de instalación es el factor crítico; por eso el kit, el plano y la capacitación se preparan antes del evento (F0). Coincide con MOCEBPASS 9/24 (preparar, responder, recuperar).</td></tr>
+<tr><td>6</td><td>Protocolo de triaje IVM por definir (START o MC-IITT)</td><td><strong>MC-IITT de la OMS</strong> en la entrada; NEWS sigue en operación ordinaria</td><td>MC-IITT está diseñado para IVM y se integra con las zonas por color; se capacita y simula en F0.5.</td></tr>
+<tr><td>7</td><td>Distribución eléctrica temporal «según carga»</td><td><strong>Circuito derivado con tierra física</strong>; extensión de grado hospitalario solo como excepción con dictamen</td><td>El entrevistado propuso extensiones de grado médico, pero la NOM-016 (num. 6.2) prohíbe extensiones convencionales para equipo electromédico. Se resolvió el conflicto a favor de la norma (<a href="07-cumplimiento.html#conflictos">cap. 07</a>).</td></tr>
+<tr><td>8</td><td>Router 4G como respaldo de conectividad</td><td>Solo red institucional validada por TIC + formato en papel</td><td>Un enlace propio puede contradecir las políticas de seguridad de la red hospitalaria (NOM-024, num. 6.6).</td></tr>
+<tr><td>9</td><td>Comparación preliminar con Philips HeartStart Intrepid y estaciones PolyJohn PS14 / GrandStand</td><td>Comparación final con Philips Efficia DFM100 y estaciones Cambro MHWS18, PolyJohn Bravo y MONSAM HWS-009S</td><td>Se reemplazaron modelos sin datos comparables por modelos con especificaciones publicadas (capacidades de depósito, normas declaradas, protección IP).</td></tr>
+<tr><td>10</td><td>Welch Allyn Connex Spot como primer candidato (Actividad de Módulo 2)</td><td>Connex Spot en <strong>2.º lugar condicionado</strong>; Mindray VS 9 en 1.º</td><td>Al verificar las fuentes se encontró que el PDF consultado correspondía al Connex ProBP 3400 (solo presión arterial), no al Connex Spot; sin su ficha no se puede confirmar autonomía ni normas por parámetro.</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">3.3</span>Coherencia entre etapas</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Etapa 1 · Brecha</th><th>Etapa 2 · Respuesta tecnológica</th><th>Etapa 3 · Estrategia final</th></tr></thead>
+<tbody>
+<tr><td>Capacidad física limitada</td><td>Área exterior con 4 puestos</td><td>4 puestos + escalamiento a ~10; F0.4 plano del sector</td></tr>
+<tr><td>Triaje habitual vs. IVM</td><td>Monitor spot-check por puesto</td><td>MC-IITT + Mindray VS 9; criterios de alto riesgo (O3)</td></tr>
+<tr><td>Área exterior no caracterizada</td><td>Croquis conceptual</td><td>Inspección H2–H4 con compuertas; ficha técnica de infraestructura</td></tr>
+<tr><td>Infraestructura no comprobada</td><td>Requisitos de energía y gases</td><td>Cálculo de carga con datos de placa; circuito derivado; cilindros tamaño E</td></tr>
+<tr><td>Equipo para despliegue desconocido</td><td>Inventario como documento a producir</td><td>F0.1–F0.3: kit inventariado, mantenido y resguardado; H10 registro de despliegue</td></tr>
+<tr><td>Recursos humanos limitados</td><td>Roles en el plan de activación</td><td>A3 tarjetas de acción; H11 personal; H12 briefing; compuerta de personal completo</td></tr>
+<tr><td>Flujo de pacientes</td><td>Rutas rojo/amarillo/verde</td><td>F3 con entrada única, re-triaje, reevaluación y traslado SBAR</td></tr>
+<tr><td>Activación de la conversión</td><td>Plan de activación por elaborar</td><td>F1 criterios de activación; F4 criterios de cierre</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="04-evaluacion-tecnologia">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 04</span><span>Paso 3.1</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Evaluación y selección final de tecnología</h1>
+  <p class="lede">Tres marcas o modelos comparados para cada una de las cuatro tecnologías, con criterios exclusivamente técnicos, y la selección final en orden de prioridad.</p>
+</header>
+<p>Se compararon <strong>tres modelos por cada una de las cuatro tecnologías</strong> (12 en total) usando los requisitos técnicos definidos en la Etapa 2 y en la Actividad de Módulo 2 (ECRI). El costo no se usó como criterio. Los datos provienen de manuales, fichas técnicas y catálogos del fabricante; cuando una ficha no publica un dato se marca como «sin dato» y se trata como un riesgo, no como un cumplimiento.</p>
+
+<div class="grid g4">
+  <div class="card"><span class="m m-ok">Cumple</span><p class="small">El dato publicado satisface el requisito.</p></div>
+  <div class="card"><span class="m m-mid">Parcial</span><p class="small">Cumple con condición o por debajo de lo recomendado.</p></div>
+  <div class="card"><span class="m m-no">No cumple</span><p class="small">El dato publicado contradice el requisito del área.</p></div>
+  <div class="card"><span class="m m-nd">Sin dato</span><p class="small">No se pudo verificar en la documentación; se pide al proveedor.</p></div>
+</div>
+
+<h2><span class="sec">4.1</span>Criterios técnicos transversales</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Criterio</th><th>Qué se revisa</th><th>Por qué importa en esta área</th></tr></thead>
+<tbody>
+<tr><td>Adecuación clínica</td><td>Funciones necesarias para valoración de pacientes verdes y respuesta al deterioro</td><td>El área hace re-triaje y atención inicial; no monitoreo continuo de críticos</td></tr>
+<tr><td>Seguridad y normas</td><td>Normas IEC/ISO declaradas por el fabricante, alertas o retiros publicados</td><td>Base para el expediente técnico y el registro sanitario (cap. 07)</td></tr>
+<tr><td>Operación en exterior</td><td>Protección IP, temperatura y humedad de operación</td><td>El área es una carpa o cubierta junto al estacionamiento</td></tr>
+<tr><td>Autonomía y energía</td><td>Batería, tiempo de carga, corriente de placa</td><td>Circuito típico de 15 A y riesgo de cortes (entrevista, cap. 06)</td></tr>
+<tr><td>Portabilidad e higiene</td><td>Peso, facilidad de traslado, limpieza entre pacientes</td><td>Rotación rápida de pacientes y desinfección en el carril M</td></tr>
+<tr><td>Mantenimiento y trazabilidad</td><td>Manual disponible, accesorios, soporte, conectividad</td><td>MOCEBPASS 25/38 exige inventario, prueba y mantenimiento antes de activar</td></tr>
+</tbody></table></div>
+
+<!-- ============ A. MONITOR ============ -->
+<h2><span class="sec">4.2</span>Monitor de signos vitales spot-check <span class="tag blu">Monitoreo</span></h2>
+<p><strong>Cantidad: 5</strong> (4 activos, uno por puesto, y 1 de respaldo). Requisitos mínimos: PANI, SpO₂ y pulso; temperatura integrada o termómetro complementario; brazaletes de varias tallas; batería de al menos 4 h (recomendación ECRI usada en la Actividad de Módulo 2); limpieza frecuente.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Criterio</th><th>Mindray VS 9</th><th>Welch Allyn Connex Spot Monitor</th><th>EDAN iM3</th></tr></thead>
+<tbody>
+<tr><th>Parámetros PANI, SpO₂, pulso, temperatura</th><td><span class="m m-ok">Cumple</span> PANI, SpO₂, temperatura y CO₂ con norma por parámetro</td><td><span class="m m-mid">Parcial</span> según configuración y accesorios</td><td><span class="m m-ok">Cumple</span> PANI, SpO₂ y temperatura</td></tr>
+<tr><th>Modo de valoración puntual</th><td><span class="m m-ok">Cumple</span> diseñado para mediciones puntuales y rondas</td><td><span class="m m-ok">Cumple</span> monitor para controles puntuales</td><td><span class="m m-ok">Cumple</span> modos Monitor, Spot y Round</td></tr>
+<tr><th>Normas declaradas por parámetro</th><td><span class="m m-ok">Cumple</span> ISO 80601-2-30, -2-61, -2-56 y -2-55</td><td><span class="m m-nd">Sin dato</span> el PDF consultado era del Connex ProBP 3400</td><td><span class="m m-mid">Parcial</span> solo IEC 60601-2-49:2011 (multiparamétrico)</td></tr>
+<tr><th>Autonomía de batería (≥ 4 h)</th><td><span class="m m-ok">Cumple</span> al menos 8 h</td><td><span class="m m-nd">Sin dato</span></td><td><span class="m m-no">No cumple</span> al menos 3.5 h; carga completa hasta 14 h</td></tr>
+<tr><th>Corriente de placa</th><td>0.9 A</td><td><span class="m m-nd">Sin dato</span></td><td>0.7 A</td></tr>
+<tr><th>Protección para exterior</th><td><span class="m m-nd">Sin dato</span> se pide al proveedor</td><td><span class="m m-nd">Sin dato</span></td><td><span class="m m-mid">Parcial</span> IPX1 (solo goteo vertical)</td></tr>
+<tr><th>Conectividad / trazabilidad</th><td><span class="m m-ok">Cumple</span> Wi-Fi 802.11 y salida HL7</td><td><span class="m m-nd">Sin dato</span></td><td><span class="m m-ok">Cumple</span> Wi-Fi b/g/n, Bluetooth, lector de código de barras</td></tr>
+<tr><th>Alertas o retiros</th><td>No identificados en la revisión</td><td>No identificados en la revisión</td><td><span class="m m-no">Riesgo</span> retiro clase 2 publicado por la FDA (2026) para ciertos iM3</td></tr>
+<tr><th>Tensión de alimentación</th><td>100–240 V CA, 50/60 Hz</td><td><span class="m m-nd">Sin dato</span></td><td>100–240 V CA, 50/60 Hz</td></tr>
+</tbody></table></div>
+<div class="pick-box">
+  <div class="lbl">Selección final · orden de prioridad</div>
+  <div class="name">1. Mindray VS 9</div>
+  <ol>
+    <li><strong>Mindray VS 9</strong> — único con norma documentada para cada parámetro que se mide en el triaje y con autonomía de al menos 8 h, el doble de la recomendación de ECRI. Su carga (0.9 A) cabe en un circuito de 15 A junto con el desfibrilador. Condición de compra: confirmar protección IP y registro sanitario vigente en México.</li>
+    <li><strong>Welch Allyn Connex Spot Monitor</strong> — alternativa solo si el proveedor entrega el manual del modelo exacto (no del ProBP 3400) con autonomía, normas por parámetro y corriente de placa.</li>
+    <li><strong>EDAN iM3</strong> — <strong>no recomendado</strong> para esta área: su batería queda por debajo de 4 h, tarda hasta 14 h en cargarse (el monitor de respaldo no se recupera durante un evento), su IPX1 es la protección más baja y tiene un retiro publicado cuya aplicabilidad tendría que verificarse por número de serie.</li>
+  </ol>
+</div>
+
+<!-- ============ B. OXÍGENO ============ -->
+<h2><span class="sec">4.3</span>Fuente portátil de oxígeno medicinal <span class="tag red">Soporte vital</span></h2>
+<p><strong>Cantidad: 2</strong> sistemas completos (cilindro, válvula compatible, regulador con manómetro y flujómetro, y carro o soporte anticaída). Se compararon tres tamaños de la línea de cilindros de aluminio Catalina porque publican especificaciones homogéneas; son <em>referencias técnicas</em>, no una cotización, y la compra se hace con el proveedor local de oxígeno medicinal.</p>
+<p>El criterio decisivo es la <strong>autonomía a los flujos que indica el protocolo clínico del área</strong> (paso O5): puntas nasales de 1 a 4 L/min y mascarilla con reservorio de 10 a 15 L/min.</p>
+<div class="table-wrap"><table>
+<caption>Autonomía teórica = volumen nominal ÷ flujo (sin reserva ni variación de presión; solo para comparar)</caption>
+<thead><tr><th>Criterio</th><th>Catalina M6</th><th>Catalina M9</th><th>Catalina ME (tamaño E)</th></tr></thead>
+<tbody>
+<tr><th>Volumen nominal de O₂</th><td class="num">≈170 L</td><td class="num">≈255 L</td><td class="num">≈680 L</td></tr>
+<tr><th>Autonomía a 2 L/min (puntas)</th><td class="num">85 min</td><td class="num">128 min</td><td class="num">340 min</td></tr>
+<tr><th>Autonomía a 4 L/min (puntas, máx.)</th><td class="num">43 min</td><td class="num">64 min</td><td class="num">170 min</td></tr>
+<tr><th>Autonomía a 15 L/min (mascarilla con reservorio)</th><td class="num"><span class="m m-no">11 min</span></td><td class="num"><span class="m m-no">17 min</span></td><td class="num"><span class="m m-ok">45 min</span></td></tr>
+<tr><th>Alineación con NOM-027 (Ap. B.6.2.1.13: tanque tamaño E con manómetro, regulador y soporte)</th><td><span class="m m-no">No</span></td><td><span class="m m-no">No</span></td><td><span class="m m-ok">Cumple</span></td></tr>
+<tr><th>Portabilidad</th><td><span class="m m-ok">Alta</span></td><td><span class="m m-ok">Alta</span></td><td><span class="m m-mid">Media</span> requiere carro y manejo cuidadoso</td></tr>
+<tr><th>Regulador ISO 10524-1 y válvula compatible con el proveedor local</th><td><span class="m m-nd">Por verificar</span></td><td><span class="m m-nd">Por verificar</span></td><td><span class="m m-nd">Por verificar</span> conectores de EUA</td></tr>
+</tbody></table></div>
+<div class="pick-box">
+  <div class="lbl">Selección final · orden de prioridad</div>
+  <div class="name">1. Cilindro de aluminio tamaño E (referencia Catalina ME) × 2</div>
+  <ol>
+    <li><strong>Tamaño E</strong> — es el único que sostiene una mascarilla con reservorio a 15 L/min durante un traslado con retraso (≈45 min teóricos frente a 11–17 min) y coincide con el tanque que la NOM-027 pide en el carro rojo, así que comparte regulador, procedimiento y recarga con Urgencias. Con dos unidades, una opera mientras la otra acompaña un traslado o se recarga.</li>
+    <li><strong>Tamaño M9</strong> — aceptable solo como cilindro de traslado corto a bajo flujo; nunca como única fuente del área.</li>
+    <li><strong>Tamaño M6</strong> — descartado: su reserva se agota en minutos a flujo alto.</li>
+  </ol>
+  <p class="small">La autonomía real se calcula con la presión inicial, el factor del cilindro y la reserva institucional; la presión mínima de cambio se toma del manual del regulador comprado (compuerta de H7).</p>
+</div>
+
+<!-- ============ C. DESFIBRILADOR ============ -->
+<h2><span class="sec">4.4</span>Desfibrilador manual bifásico con monitor <span class="tag red">Soporte vital</span></h2>
+<p><strong>Cantidad: 1</strong>, en un punto central, visible y señalizado. Funciones mínimas: desfibrilación manual bifásica, modo DEA, monitorización ECG, cardioversión sincronizada y batería recargable; accesorios para adulto y pediátrico; fácil traslado. Complementa al carro rojo de Urgencias, no lo sustituye.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Criterio</th><th>Mindray BeneHeart D3</th><th>ZOLL R Series ALS</th><th>Philips Efficia DFM100</th></tr></thead>
+<tbody>
+<tr><th>Modos (manual, DEA, marcapasos, monitor)</th><td><span class="m m-ok">Cumple</span> los cuatro modos</td><td><span class="m m-mid">Parcial</span> desfibrilación, monitorización y marcapasos; modo DEA sin dato en el documento consultado</td><td><span class="m m-ok">Cumple</span> manual, DEA y marcapasos como opciones</td></tr>
+<tr><th>Cardioversión sincronizada / ECG</th><td><span class="m m-ok">Cumple</span> ECG y SpO₂</td><td><span class="m m-ok">Cumple</span></td><td><span class="m m-ok">Cumple</span></td></tr>
+<tr><th>Norma particular IEC 60601-2-4</th><td><span class="m m-mid">Parcial</span> catálogo declara IEC 60601-1 y 60601-1-2; se pide certificado 2-4</td><td><span class="m m-ok">Cumple</span> IEC 60601-2-4, AAMI DF80, 60601-2-25, 60601-2-27</td><td><span class="m m-ok">Cumple</span> EN 60601-2-4:2011</td></tr>
+<tr><th>Protección para exterior</th><td><span class="m m-ok">IPX4</span> salpicaduras</td><td><span class="m m-mid">IP22</span></td><td><span class="m m-nd">Sin dato</span></td></tr>
+<tr><th>Temperatura de operación</th><td><span class="m m-ok">0–45 °C</span></td><td>0–40 °C</td><td><span class="m m-nd">Sin dato</span></td></tr>
+<tr><th>Batería</th><td><span class="m m-ok">Cumple</span> más de 100 descargas a 360 J</td><td><span class="m m-nd">Sin dato</span> consumo por confirmar</td><td><span class="m m-ok">Cumple</span> recargable</td></tr>
+<tr><th>Corriente de placa</th><td>1.8 A</td><td><span class="m m-nd">Sin dato</span></td><td><span class="m m-nd">Sin dato</span></td></tr>
+<tr><th>Compatibilidad con la distribución del área</th><td><span class="m m-ok">Cumple</span> compacto</td><td><span class="m m-ok">Cumple</span> retroalimentación de calidad de RCP</td><td><span class="m m-no">No cumple</span> el manual lo declara no apto en ambientes con oxígeno concentrado; el área tiene cilindros a pocos metros</td></tr>
+</tbody></table></div>
+<div class="pick-box">
+  <div class="lbl">Selección final · orden de prioridad</div>
+  <div class="name">1. Mindray BeneHeart D3</div>
+  <ol>
+    <li><strong>Mindray BeneHeart D3</strong> — reúne los cuatro modos (su modo DEA permite que lo use personal con soporte vital básico mientras llega el médico con SVA), tiene la mejor protección para un área exterior (IPX4, hasta 45 °C) y su corriente de placa es conocida, lo que permite cerrar el cálculo eléctrico. Condición de compra: certificado de conformidad con IEC 60601-2-4.</li>
+    <li><strong>ZOLL R Series ALS</strong> — mejor documentación normativa y retroalimentación de RCP; queda en segundo lugar por su menor protección IP (IP22) y porque falta su consumo para el cálculo eléctrico.</li>
+    <li><strong>Philips Efficia DFM100</strong> — técnicamente completo, pero su restricción en ambientes con oxígeno concentrado entra en conflicto con un área que opera con dos cilindros; obligaría a separarlo de la fuente de O₂ que acompaña cada paro.</li>
+  </ol>
+</div>
+
+<!-- ============ D. HIGIENE ============ -->
+<h2><span class="sec">4.5</span>Estación clínica de higiene de manos <span class="tag">Infraestructura</span></h2>
+<p><strong>Cantidad: 1</strong> a la entrada de la zona verde (2 en la fase de escalamiento). La opción preferida es un <strong>lavabo clínico fijo</strong> con agua segura y drenaje autorizado. Si el sector no tiene plomería se usa una estación portátil, que no es automáticamente un lavabo clínico: requiere aval de Epidemiología, Mantenimiento y Prevención de Infecciones.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Criterio</th><th>Cambro MHWS18</th><th>PolyJohn Bravo</th><th>MONSAM HWS-009S</th></tr></thead>
+<tbody>
+<tr><th>Depósito de agua limpia</th><td class="num">68 L</td><td class="num">≈83 L</td><td class="num">≈22.7 L</td></tr>
+<tr><th>Depósito de agua residual</th><td class="num">77 L</td><td class="num">91 L</td><td class="num">≈22.7 L</td></tr>
+<tr><th>Residual mayor que limpia (evita derrames)</th><td><span class="m m-ok">Cumple</span></td><td><span class="m m-ok">Cumple</span></td><td><span class="m m-mid">Igual</span></td></tr>
+<tr><th>Sin conexión hidráulica</th><td><span class="m m-ok">Cumple</span></td><td><span class="m m-ok">Cumple</span></td><td><span class="m m-ok">Cumple</span></td></tr>
+<tr><th>Sin contacto manual</th><td><span class="m m-ok">Cumple</span> bomba de pedal y jabón automático</td><td><span class="m m-ok">Cumple</span> bombas de pedal</td><td><span class="m m-ok">Cumple</span> opciones sin contacto</td></tr>
+<tr><th>Requiere electricidad</th><td><span class="m m-ok">No</span></td><td><span class="m m-ok">No</span></td><td><span class="m m-no">Sí</span> para agua caliente (suma carga al circuito)</td></tr>
+<tr><th>Usuarios simultáneos</th><td>1</td><td><span class="m m-ok">2</span> lavabos</td><td>1</td></tr>
+<tr><th>Dispensador de toallas</th><td><span class="m m-ok">Sí</span></td><td><span class="m m-ok">Sí</span></td><td><span class="m m-mid">Según accesorios</span></td></tr>
+</tbody></table></div>
+<div class="pick-box">
+  <div class="lbl">Selección final · orden de prioridad</div>
+  <div class="name">Lavabo clínico fijo · si no hay plomería: 1. Cambro MHWS18</div>
+  <ol>
+    <li><strong>Cambro MHWS18</strong> — opera sin plomería ni electricidad, con pedal y jabón automático (sin contacto manual), y su depósito residual es mayor que el limpio, así que no se desborda antes de recargar. Es la opción para la configuración base de 4 puestos.</li>
+    <li><strong>PolyJohn Bravo</strong> — mayor capacidad y dos usuarios a la vez; se agrega en la fase de escalamiento hacia ~10 cubículos, previa evaluación de su adecuación clínica (está diseñada para eventos al aire libre).</li>
+    <li><strong>MONSAM HWS-009S</strong> — descartada: depósitos de un tercio de capacidad (más recargas durante el evento) y necesita electricidad, lo que añade carga al único circuito del área.</li>
+  </ol>
+  <p class="small">En toda configuración se colocan dispensadores de solución alcoholada (60–80 %) en cada puesto como complemento, y la estación es una compuerta de apertura (H6).</p>
+</div>
+
+<h2><span class="sec">4.6</span>Condiciones comunes antes de la compra</h2>
+<ul>
+  <li><strong>Registro sanitario vigente en México</strong> y clase de riesgo de cada modelo (Reglamento de Insumos para la Salud, arts. 82 y 83). Las fichas consultadas son del fabricante y no prueban registro.</li>
+  <li><strong>Declaración de conformidad</strong> con las normas IEC/ISO del capítulo 07 y lista de accesorios aprobados.</li>
+  <li>Confirmación de que la configuración ofertada es idéntica a la evaluada (módulos, licencias de marcapasos, sensores de temperatura).</li>
+  <li>Soporte técnico local, refacciones y capacitación documentada (MOCEBPASS 25/38).</li>
+</ul>
+
+</section><section class="chapter" id="05-infraestructura">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 05</span><span>Paso 3.2</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Necesidades de infraestructura y documentación</h1>
+  <p class="lede">Lo que el sitio debe tener para que las tecnologías seleccionadas operen con seguridad: energía, oxígeno, agua, ambiente, distribución, y qué documento necesita cada audiencia.</p>
+</header>
+<p>La infraestructura se dimensionó alrededor de las tecnologías ya seleccionadas en el <a href="04-evaluacion-tecnologia.html">capítulo 04</a>, como pide la Actividad de Módulo 4. Ningún requisito se da por verificado sin una inspección en sitio que registre fotografía, ubicación, fecha, responsable, prueba y dictamen.</p>
+
+<h2><span class="sec">5.1</span>Matriz tecnología → infraestructura</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología seleccionada</th><th>Instalaciones y acondicionamiento</th><th>Modificación a lo existente</th><th>Evidencia para cerrar</th></tr></thead>
+<tbody>
+<tr><td><strong>5 × Mindray VS 9</strong></td><td>Tomas con tierra física en circuito derivado; superficie o carro estable por puesto; cables fuera de rutas de tránsito; protección contra lluvia; iluminación suficiente.</td><td>Derivar un circuito desde la línea más cercana al sector; canalización y pasacables.</td><td>Inventario, ficha técnica, prueba de red/tierra, plan de limpieza, brazaletes y sensores por puesto.</td></tr>
+<tr><td><strong>2 × cilindro tamaño E</strong></td><td>Carro o soporte anticaída; zona ventilada, protegida de impacto, calor, grasas e ignición; señal «No fumar»; cadena de reposición.</td><td>Ninguna a la red de gases: no se extiende la red fija (NOM-016, 6.3 no aplica a cilindros sueltos).</td><td>Trazabilidad de llenado, presión, inspección del cilindro, prueba de fugas, protocolo de manejo.</td></tr>
+<tr><td><strong>1 × Mindray BeneHeart D3</strong></td><td>Punto central visible y señalizado, sin bloquear circulación; toma para carga; electrodos adulto/pediátrico, cables ECG, papel; ruta despejada al carro rojo y a la sala de choque.</td><td>Comparte el circuito derivado de los monitores.</td><td>Checklist de autoprueba, prueba de descarga con carga de prueba, registro de seguridad eléctrica, entrenamiento.</td></tr>
+<tr><td><strong>1 × lavabo clínico fijo o Cambro MHWS18</strong></td><td>Agua segura y drenaje autorizado (fijo) o depósitos de agua limpia/residual con ruta de recarga y vaciado (portátil); jabón, toallas, solución alcoholada, contenedores RPBI.</td><td>Toma de agua y drenaje temporales si hay plomería cercana; si no, ninguna.</td><td>Prueba de agua (NOM-127), drenaje, limpieza y reposición por turno; aval de Epidemiología.</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">5.2</span>Energía eléctrica</h2>
+<div class="table-wrap"><table>
+<caption>Carga de placa de la configuración seleccionada (corriente máxima declarada por el fabricante)</caption>
+<thead><tr><th>Equipo</th><th class="num">Cant.</th><th class="num">Corriente unitaria</th><th class="num">Subtotal</th><th>Autonomía con batería</th></tr></thead>
+<tbody>
+<tr><td>Mindray VS 9</td><td class="num">5</td><td class="num">0.9 A</td><td class="num">4.5 A</td><td>≥ 8 h</td></tr>
+<tr><td>Mindray BeneHeart D3</td><td class="num">1</td><td class="num">1.8 A</td><td class="num">1.8 A</td><td>&gt; 100 descargas a 360 J</td></tr>
+<tr><td>Cilindros tamaño E · Cambro MHWS18</td><td class="num">2 · 1</td><td class="num">0 A</td><td class="num">0 A</td><td>No usan energía</td></tr>
+<tr><th colspan="3">Total de equipo biomédico</th><th class="num">6.3 A</th><td></td></tr>
+<tr><td colspan="3">Circuito típico disponible (dato del entrevistado)</td><td class="num">15 A</td><td></td></tr>
+<tr><td colspan="3">Límite de diseño conservador para carga continua (80 % de 15 A)</td><td class="num">12 A</td><td></td></tr>
+<tr><th colspan="3">Margen para aspiración portátil, iluminación y cargadores</th><th class="num">5.7 A</th><td>8.7 A hasta el límite nominal</td></tr>
+</tbody></table></div>
+<p class="small">Comparación: con cinco EDAN iM3 la carga sería 5.3 A, pero esa opción se descartó por autonomía. La Actividad de Módulo 4 usó un supuesto de 100 VA ÷ 127 V ≈ 0.79 A por monitor (3.94 A para cinco); los valores de placa lo sustituyen. Tensión nominal 127 V; los tres equipos aceptan 100–240 V CA, 50/60 Hz. Pendiente de medición en sitio: consumo de aspiración e iluminación y tensión real.</p>
+<div class="callout"><span class="ttl">Reglas de alimentación</span>
+<ul>
+  <li><strong>Circuito derivado con tierra física</strong>, respaldado por la planta de emergencia, con cableado protegido del agua y fuera de zonas de tránsito (NOM-016, num. 6.2 y 6.7.6; NOM-001-SEDE, art. 517).</li>
+  <li><strong>Prohibidos</strong> multicontactos y extensiones domésticas para equipo electromédico. Una extensión de grado hospitalario con tierra solo se usa como excepción documentada por Mantenimiento (ver <a href="07-cumplimiento.html#conflictos">conflicto 2</a>).</li>
+  <li><strong>Contingencia:</strong> si la toma no es segura, los monitores operan con batería al 100 % (≥ 8 h en el VS 9) y los kits manuales mientras se tiende alimentación de emergencia (compuerta de H5).</li>
+  <li>El monitor de respaldo se mantiene cargado desde F0, no se carga el día del evento.</li>
+</ul></div>
+
+<h3 id="escalamiento">Escalamiento a ~10 cubículos</h3>
+<p>Con 10 puestos activos y 1 monitor de respaldo, la carga sería 11 × 0.9 A + 1.8 A = <strong>11.7 A</strong>, prácticamente todo el límite de 12 A antes de sumar iluminación o aspiración. Por eso la fase de escalamiento <strong>requiere un segundo circuito derivado</strong>, una segunda estación de higiene (PolyJohn Bravo, 2 usuarios), monitores adicionales del mismo modelo y personal de refuerzo pedido por el Comando (compuerta de H11).</p>
+
+<h2><span class="sec">5.3</span>Agua, ambiente y oxígeno</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Concepto</th><th>Requisito</th></tr></thead>
+<tbody>
+<tr><td>Higiene de manos</td><td>Lavabo fijo preferido. Portátil: Cambro MHWS18 (68 L limpios / 77 L residuales); escalamiento con PolyJohn Bravo (83 / 91 L). Frecuencia de recarga medida en el simulacro y asignada por turno a Servicios Generales.</td></tr>
+<tr><td>Insumos por puesto</td><td>Jabón líquido, toallas desechables, solución alcoholada 60–80 %, contenedor RPBI y de punzocortantes, carteles de los 5 momentos de la OMS.</td></tr>
+<tr><td>Protección climática</td><td>Carpa o cubierta cerrada a la lluvia: el D3 es IPX4, pero la protección del VS 9 no está publicada y debe asumirse mínima. Piso firme, nivelado y con drenaje pluvial.</td></tr>
+<tr><td>Temperatura y humedad</td><td>Operación de los equipos evaluados entre 0 y 40 °C (D3 hasta 45 °C) y 15–95 % HR sin condensación; vigilar la temperatura bajo la carpa en horas de sol.</td></tr>
+<tr><td>Oxígeno</td><td>Dos cilindros tamaño E en carro, zona ventilada, lejos de calor, grasas e ignición; puntas nasales y mascarillas con reservorio a la mano; presión registrada en H10 y vigilada en M2.</td></tr>
+<tr><td>Residuos</td><td>Segregación RPBI desde el origen en cada puesto; el área no tiene almacén propio, se acuerdan ruta y horario de retiro con Servicios Generales (NOM-087).</td></tr>
+</tbody></table></div>
+
+<h2 id="distribucion"><span class="sec">5.4</span>Distribución funcional</h2>
+<figure>
+<svg viewBox="0 0 900 470" role="img" aria-label="Esquema funcional del área temporal: carril de ambulancias, entrada única, triaje, zona verde con cuatro puestos, higiene de manos, desfibrilador, oxígeno, punto de traslado a Urgencias y salida" style="width:100%;height:auto;border:1px solid #dbe1e6;border-radius:6px;background:#fff;font-family:'Source Sans 3',sans-serif">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#17212b"/></marker></defs>
+  <rect x="20" y="410" width="860" height="44" fill="#eef1f3" stroke="#c4ccd3"/>
+  <text x="450" y="437" text-anchor="middle" font-size="15" font-weight="700" fill="#44515e">CARRIL DE AMBULANCIAS · siempre libre, sentido único</text>
+  <rect x="20" y="20" width="200" height="370" fill="#f5f7f8" stroke="#44515e"/>
+  <text x="120" y="48" text-anchor="middle" font-size="15" font-weight="700">URGENCIAS PERMANENTE</text>
+  <rect x="40" y="70" width="160" height="70" fill="#fbeceb" stroke="#b3261e"/><text x="120" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#b3261e">Sala de choque</text><text x="120" y="120" text-anchor="middle" font-size="13" fill="#b3261e">ROJOS · carro rojo</text>
+  <rect x="40" y="160" width="160" height="70" fill="#fdf4e0" stroke="#e0a100"/><text x="120" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#8a5a00">Urgencias / Anexo</text><text x="120" y="210" text-anchor="middle" font-size="13" fill="#8a5a00">AMARILLOS</text>
+  <rect x="40" y="250" width="160" height="60" fill="#fff" stroke="#c4ccd3"/><text x="120" y="277" text-anchor="middle" font-size="13">Admisión · SeuGea</text><text x="120" y="295" text-anchor="middle" font-size="12" fill="#6b7783">captura X7</text>
+  <rect x="250" y="20" width="630" height="370" fill="#fff" stroke="#17212b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="565" y="44" text-anchor="middle" font-size="15" font-weight="700">ÁREA TEMPORAL EXTERIOR (carpa) · esquema funcional, no a escala</text>
+  <rect x="740" y="300" width="120" height="70" fill="#e7f1f5" stroke="#0b4f6c"/><text x="800" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#0b4f6c">ENTRADA ÚNICA</text><text x="800" y="347" text-anchor="middle" font-size="12" fill="#0b4f6c">Seguridad · O1</text>
+  <rect x="580" y="300" width="140" height="70" fill="#fff" stroke="#17212b"/><text x="650" y="325" text-anchor="middle" font-size="14" font-weight="700">Triaje MC-IITT</text><text x="650" y="343" text-anchor="middle" font-size="12">tarjeta + brazalete (O2)</text><text x="650" y="359" text-anchor="middle" font-size="12">registro papel (O2b)</text>
+  <rect x="270" y="300" width="160" height="70" fill="#fff" stroke="#0b4f6c"/><text x="350" y="327" text-anchor="middle" font-size="14" font-weight="700">Punto de traslado</text><text x="350" y="346" text-anchor="middle" font-size="12">rojo / amarillo · SBAR (O6)</text>
+  <rect x="270" y="190" width="150" height="80" fill="#fff" stroke="#c4ccd3"/><text x="345" y="216" text-anchor="middle" font-size="13" font-weight="700">Desfibrilador D3</text><text x="345" y="234" text-anchor="middle" font-size="12">central y señalizado</text><text x="345" y="252" text-anchor="middle" font-size="12">+ 2 BVM</text>
+  <rect x="270" y="70" width="150" height="100" fill="#fff" stroke="#c4ccd3"/><text x="345" y="100" text-anchor="middle" font-size="13" font-weight="700">Punto de O₂</text><text x="345" y="118" text-anchor="middle" font-size="12">2 cilindros E en carro</text><text x="345" y="136" text-anchor="middle" font-size="12">ventilado · «No fumar»</text><text x="345" y="154" text-anchor="middle" font-size="12">lejos de calor</text>
+  <rect x="450" y="70" width="410" height="200" fill="#e8f4ec" stroke="#1d6b3a"/><text x="655" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#1d6b3a">ZONA VERDE · re-triaje y atención (O3–O4)</text>
+  <g font-size="13" text-anchor="middle"><rect x="470" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="510" y="140">Puesto 1</text><text x="510" y="158" font-size="11">VS 9</text>
+  <rect x="565" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="605" y="140">Puesto 2</text><text x="605" y="158" font-size="11">VS 9</text>
+  <rect x="660" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="700" y="140">Puesto 3</text><text x="700" y="158" font-size="11">VS 9</text>
+  <rect x="755" y="110" width="80" height="70" fill="#fff" stroke="#1d6b3a"/><text x="795" y="140">Puesto 4</text><text x="795" y="158" font-size="11">VS 9</text></g>
+  <rect x="470" y="195" width="170" height="60" fill="#fff" stroke="#c4ccd3"/><text x="555" y="221" text-anchor="middle" font-size="12" font-weight="700">Respaldo: VS 9 #5</text><text x="555" y="238" text-anchor="middle" font-size="11">+ 4 kits manuales · 2 termómetros</text>
+  <rect x="660" y="195" width="175" height="60" fill="#e7f1f5" stroke="#0b4f6c"/><text x="747" y="221" text-anchor="middle" font-size="12" font-weight="700" fill="#0b4f6c">Higiene de manos</text><text x="747" y="238" text-anchor="middle" font-size="11" fill="#0b4f6c">a la entrada de la zona verde</text>
+  <rect x="450" y="300" width="110" height="70" fill="#fff" stroke="#c4ccd3"/><text x="505" y="327" text-anchor="middle" font-size="12" font-weight="700">Información y</text><text x="505" y="344" text-anchor="middle" font-size="12" font-weight="700">reunificación</text>
+  <g stroke="#17212b" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M740 335 L722 335"/>
+    <path d="M650 300 L650 272"/>
+    <path d="M615 370 V382 H350 V373"/>
+    <path d="M270 325 L202 205"/>
+    <path d="M270 345 L202 115"/>
+  </g>
+  
+</svg>
+<figcaption>Figura 5.1. Distribución funcional de la estrategia final. Actualiza el croquis de la Etapa 2 (<a href="02-plan-tecnologico.html#croquis">figura 2.1</a>) con la ubicación del desfibrilador, la estación de higiene y el punto de oxígeno separado de fuentes de calor. Las dimensiones reales se levantan en F0.4.</figcaption>
+</figure>
+
+<h2><span class="sec">5.5</span>Matriz de ingenierías (Actividad de Módulo 4, actualizada)</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Tecnología</th><th>Carga eléctrica</th><th>Gases</th><th>Ventilación / ambiente</th><th>Espacio y clasificación</th><th>Normativa · audiencia</th></tr></thead>
+<tbody>
+<tr><td>Monitor VS 9 (×5)</td><td>0.9 A c/u, 100–240 V CA; 4.5 A en total</td><td>No requiere</td><td>Bajo cubierta; no obstruir rejillas; limpiar sin mojar conectores</td><td>Mesa o carro por puesto; zona clínica general (no aplica blanca/gris/negra)</td><td>NOM-001-SEDE art. 517; NOM-016; IEC 60601-1; ISO 80601-2-30/-61 · Enfermería usa; Biomédica verifica</td></tr>
+<tr><td>Cilindro E (×2)</td><td>0 A</td><td>O₂ medicinal certificado; regulador, manómetro, flujómetro</td><td>Ventilación suficiente; lejos de fuego, chispas, aceite y grasa</td><td>Carro anticaída sin invadir pasillos ni rutas de evacuación</td><td>NOM-016; NOM-027; ISO 10524-1 · Medicina indica; Enfermería/Terapia respiratoria administra; Mantenimiento resguarda</td></tr>
+<tr><td>Desfibrilador D3 (×1)</td><td>1.8 A para carga/operación; batería &gt; 100 descargas</td><td>No para descargar; el equipo de reanimación usa O₂ y BVM</td><td>Seco, limpio, IPX4, 0–45 °C</td><td>Central, junto al punto de reanimación, listo para trasladarse</td><td>NOM-027 B.6.2.1.3; IEC 60601-2-4 · Médico con SVA opera; Enfermería revisa; Biomédica mantiene</td></tr>
+<tr><td>Higiene de manos (×1)</td><td>0 A (Cambro / lavabo con grifería mecánica)</td><td>No requiere; agua de calidad sanitaria y drenaje</td><td>Piso seco, sin salpicar equipo biomédico</td><td>Entrada de la zona verde, accesible para Mantenimiento</td><td>NOM-027 B.1.1.10; NOM-045; NOM-127; NOM-087 · Enfermería e Infecciones establecen práctica; Mantenimiento asegura agua</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">5.6</span>Mapa de documentación por audiencia</h2>
+<p>Construido sobre el mapa de la Etapa 2; cada documento existe en el <a href="09-documentacion.html">capítulo 09</a> o en este portafolio.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Audiencia</th><th>Documentos que necesita</th><th>Dónde está</th></tr></thead>
+<tbody>
+<tr><td>Personal clínico de Urgencias (medicina y enfermería)</td><td>Protocolo de triaje MC-IITT y reclasificación; guía rápida del monitor; guía de oxígeno; ruta de derivación roja/amarilla; roles ante paro</td><td>Cap. 08 (F3); G-01, G-02, G-03</td></tr>
+<tr><td>Ingeniería Biomédica</td><td>Fichas y manuales, declaraciones de conformidad, registro sanitario, inventario, pruebas de seguridad eléctrica y de aceptación</td><td>Cap. 04, cap. 07; L-02 bitácora de turno</td></tr>
+<tr><td>Mantenimiento y Servicios Generales</td><td>Plano del área, cálculo eléctrico, circuito de alimentación, agua y drenaje, trazabilidad de cilindros, ruta de RPBI</td><td>Cap. 05; G-02; G-04</td></tr>
+<tr><td>Epidemiología y Prevención de Infecciones</td><td>Plan de limpieza de equipos y brazaletes; reposición de insumos de higiene por turno</td><td>G-04; carril M del diagrama</td></tr>
+<tr><td>TIC y Admisión</td><td>Acceso a SeuGea, formato de contingencia en papel, conciliación posterior</td><td>Cap. 08 (O2, O2b, X7)</td></tr>
+<tr><td>Comité de Emergencias / Comando de Incidentes</td><td>Criterios de activación y cierre, capacidad máxima, lista de liberación firmada, informe posevento</td><td>Cap. 08 (F1, F4); L-01</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="06-entrevista">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 06</span><span>Paso 3.3</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Entrevista de validación</h1>
+  <p class="lede">Lo que dijo un gerente de Ingeniería Biomédica con experiencia en contingencias de alta ocupación y cómo cambió la estrategia a partir de ello.</p>
+</header>
+<h2><span class="sec">6.1</span>Ficha de la entrevista</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr><th>Entrevistado</th><td>Ing. Pablo Eliud González Rodríguez</td></tr>
+<tr><th>Cargo</th><td>Gerente de Ingeniería Biomédica, Hospital Zambrano (área metropolitana de Monterrey)</td></tr>
+<tr><th>Experiencia pertinente</th><td>Ha participado en contingencias por alta ocupación: equipó áreas para recibir más pacientes y coordinó adecuaciones menores de infraestructura.</td></tr>
+<tr><th>Formato</th><td>Entrevista semiestructurada</td></tr>
+<tr><th>Temas</th><td>Activación del plan; factibilidad de un área exterior para pacientes verdes; número de puestos; energía eléctrica; oxígeno</td></tr>
+<tr><th>Propósito</th><td>Contrastar la factibilidad del protocolo ya estructurado e identificar qué información falta para completarlo. Complementa la validación de la Etapa 1, que no cubrió equipo ni infraestructura.</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">6.2</span>Hallazgos</h2>
+<h3>Activación del protocolo</h3>
+<p>La decisión la toma un <strong>comité hospitalario de emergencias</strong> con un representante de cada área, normalmente los directores. El criterio no depende solo del número de víctimas: el hospital define su capacidad instalada normal y el máximo al que puede crecer, y estima la afluencia posible según el tipo de evento.</p>
+<h3>Factibilidad del área exterior</h3>
+<p>Atender pacientes de zona verde en el estacionamiento es factible. Como un estacionamiento no tiene paredes y los hospitales rara vez guardan carpas, el factor crítico es el <strong>tiempo que tarda el proveedor o Mantenimiento en instalar muros o cubículos provisionales</strong>. Para los monitores bastan contactos eléctricos (él mencionó extensiones de grado médico). Recomendó cilindros pequeños de oxígeno, que duran varias horas con flujo bajo.</p>
+<h3>Número de puestos y energía</h3>
+<p>Consideró que <strong>cuatro puestos son pocos</strong>, porque en un incidente real no se sabe cuántos pacientes llegarán; recomendó <strong>al menos unos diez cubículos</strong>, con pacientes no críticos que pueden compartir espacio. Para la energía exterior se toma la línea más cercana; si no existe, se cablea desde la subestación u otro punto, lo que cuesta y puede dejar pasillos fuera de uso un tiempo. Hay que revisar la capacidad del circuito, que normalmente es de <strong>15 A</strong>.</p>
+
+<div class="grid g3">
+  <div class="stat"><div class="v">≈10</div><div class="l">cubículos recomendados como capacidad de crecimiento (frente a 4 propuestos)</div></div>
+  <div class="stat"><div class="v">15 A</div><div class="l">capacidad típica del circuito disponible para el área</div></div>
+  <div class="stat"><div class="v">1 comité</div><div class="l">decide la activación con capacidad normal y máxima definidas de antemano</div></div>
+</div>
+
+<h2><span class="sec">6.3</span>Qué cambió en la estrategia</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Hallazgo</th><th>Dato</th><th>Cambio en la estrategia</th><th>Dónde se ve</th></tr></thead>
+<tbody>
+<tr><td>Cuatro puestos son pocos</td><td>≈10 cubículos</td><td>Configuración base de 4 puestos + plan de escalamiento por fases hasta ~10, con segundo circuito y segunda estación de higiene. La base no se eleva a 10 de inicio porque el personal y los 5 monitores ya dimensionados son el cuello de botella real; el Comando escala según la afluencia.</td><td><a href="05-infraestructura.html#escalamiento">5.2</a>; compuerta H11</td></tr>
+<tr><td>Circuito de 15 A</td><td>15 A</td><td>El cálculo eléctrico se cerró contra 15 A con datos de placa (6.3 A) y límite de diseño de 12 A; esto descartó estaciones de higiene con calentador y obliga a un segundo circuito para escalar.</td><td><a href="05-infraestructura.html">5.2</a>; <a href="04-evaluacion-tecnologia.html">4.5</a></td></tr>
+<tr><td>Activación por comité con capacidad normal y máxima</td><td>—</td><td>F1 activa si el IVM está confirmado o si las víctimas estimadas superan la capacidad habitual de Urgencias; la decisión es del Comandante del Incidente y la autorización del área exterior es de la Dirección / Comando.</td><td>F1 (A1–A3)</td></tr>
+<tr><td>Las carpas rara vez se guardan; el tiempo de instalación es crítico</td><td>—</td><td>Se agregó la fase F0 de preparación antes del evento: kit inventariado y resguardado, plano levantado con anticipación, capacitación y simulacro anual. La habilitación (F2) incluye instalar carpa, piso y luminarias y cierra con un indicador de tiempo de habilitación.</td><td>F0; H2; H13</td></tr>
+<tr><td>Extensiones de grado médico</td><td>—</td><td>Se detectó un conflicto con la NOM-016 (num. 6.2). Se priorizó circuito derivado con tierra; la extensión de grado hospitalario queda como excepción documentada.</td><td><a href="07-cumplimiento.html#conflictos">Conflicto 2</a>; H5</td></tr>
+<tr><td>Cilindros pequeños duran horas a bajo flujo</td><td>—</td><td>Se confirmó la fuente portátil. El cálculo de autonomía mostró que a bajo flujo un cilindro pequeño sí dura horas, pero a 15 L/min no llega a 20 min; por eso se seleccionó tamaño E.</td><td><a href="04-evaluacion-tecnologia.html">4.3</a></td></tr>
+<tr><td>Cablear desde la subestación inhabilita pasillos</td><td>—</td><td>El plano de F0.4 identifica de antemano la línea y el circuito de planta más cercanos al sector, para no improvisar el tendido durante el evento.</td><td>F0.4; H5</td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">6.4</span>Datos que se confirman en sitio</h2>
+<p>La entrevista no podía dar valores propios del Hospital Gea González. Estos datos quedan como parámetros del procedimiento, con responsable y fuente definidos, y se fijan antes de declarar el área «lista para activar» (F0):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Parámetro</th><th>Fuente</th><th>Responsable</th><th>Paso</th></tr></thead>
+<tbody>
+<tr><td>Circuito de planta de emergencia que alimenta el sector exterior</td><td>Levantamiento eléctrico del sector</td><td>Mantenimiento + Ingeniería Biomédica</td><td>F0.4, H5</td></tr>
+<tr><td>Capacidad habitual y máxima de Urgencias (umbral de activación)</td><td>Comité Hospitalario de Emergencias y Desastres</td><td>Comité</td><td>A1–A2</td></tr>
+<tr><td>Presión mínima de cambio de cilindro</td><td>Manual del regulador adquirido</td><td>Ingeniería Biomédica</td><td>H7, M2</td></tr>
+<tr><td>Frecuencia de reevaluación del paciente verde (propuesta: cada 15–30 min durante 30–60 min)</td><td>Criterio médico de la Jefatura de Urgencias</td><td>Médico líder de zona verde</td><td>O4</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="07-cumplimiento">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 07</span><span>Paso 3.4</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Verificación de cumplimiento regulatorio</h1>
+  <p class="lede">Regulación por regulación: quién la emite, qué numeral aplica a cada tecnología, cómo lo cumple la estrategia y qué conflictos entre normas se resolvieron.</p>
+</header>
+<p>Esta tabla ya no es la lista preliminar de la Etapa 2: cada regulación se cotejó contra su texto oficial y contra la estrategia final (las cuatro tecnologías seleccionadas y el diagrama F0–F4). Para cada una se indica qué numeral aplica a qué tecnología, cómo lo cumple la estrategia y qué conflicto aparece con otras normas.</p>
+
+<div class="grid g3">
+  <div class="card"><span class="m m-ok">Cumple por diseño</span><p class="small">La estrategia satisface el requisito por cómo está construida.</p></div>
+  <div class="card"><span class="m m-mid">Cumple con evidencia previa</span><p class="small">Se cumple al cerrar una compuerta del diagrama; sin esa evidencia el área no abre.</p></div>
+  <div class="card"><span class="m m-nd">Requisito de compra</span><p class="small">Norma de producto: se exige al proveedor antes de adquirir.</p></div>
+</div>
+
+<h2><span class="sec">7.1</span>Normas nacionales obligatorias</h2>
+<div class="table-wrap"><table>
+<thead><tr><th style="min-width:150px">Regulación · entidad</th><th style="min-width:190px">Artículo / numeral por tecnología</th><th style="min-width:230px">Cómo lo cumple la estrategia</th><th style="min-width:170px">Conflictos</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td><strong>NOM-027-SSA3-2013</strong> Servicios de urgencias<br><span class="small">Secretaría de Salud (DOF 04-09-2013)</span></td>
+<td><b>Monitor:</b> Ap. B.1.2.2, B.1.2.3, B.3.2.10<br><b>Oxígeno:</b> B.2.1.2.1, B.6.2.1.13 (tanque tamaño E con manómetro, regulador y soporte)<br><b>Desfibrilador:</b> B.6.2.1.3, B.3.2.10<br><b>Higiene:</b> B.1.1.10 a B.1.1.12<br><b>Operación:</b> 5.4, 5.6, 6.1.2.5, 6.2.7, 7.1, 7.2.1, 7.2.3, 7.2.4, 7.2.8</td>
+<td>Los 4 puestos funcionan como cubículos de valoración integrados al mando y expediente del hospital. Un médico decide la prioridad (5.4, paso O3). Se seleccionó cilindro tamaño E (B.6.2.1.13). El D3 se coordina con el carro rojo de Urgencias. Nadie permanece más de 12 h (5.6, paso O7). Censo final al cierre (6.2.7, X2). Acceso exterior y rutas (7.1, 7.2.1, H2–H4); descontaminación solo ante químicos (7.2.4, O1).</td>
+<td>B.2.1.2.1 pide dosificador de O₂ empotrado a muro y B.1.1.10 un lavabo; un área temporal sin red usa cilindros y, sin plomería, estación portátil. Ver conflicto 1.</td>
+<td><span class="m m-ok">Cumple por diseño</span> salvo higiene: <span class="m m-mid">evidencia H6</span></td></tr>
+
+<tr><td><strong>NOM-016-SSA3-2012</strong> Infraestructura y equipamiento de hospitales<br><span class="small">Secretaría de Salud (DOF 08-01-2013)</span></td>
+<td><b>Eléctrico (monitores, D3):</b> 6.2 (sin extensiones convencionales para equipo electromédico), 6.7.6 (planta de emergencia)<br><b>Gases (cilindros):</b> 6.3, 6.3.5.2<br><b>Mantenimiento (las 4):</b> 5.1.13.1 bitácora; 5.1.13 capacitación<br><b>Sitio:</b> 8.1.1, 8.2</td>
+<td>Circuito derivado con tierra física respaldado por planta (H5). No se extiende la red de gases; cilindros sujetos, lejos de calor y grasa (H7). Los cuatro equipos entran a inventario y bitácora de Ingeniería Biomédica (F0.1–F0.2, H10, X8). Ningún sector se ocupa sin dictamen (compuerta estructural al inicio de F2).</td>
+<td>El entrevistado propuso extensiones de grado médico; 6.2 las prohíbe si son convencionales. Ver conflicto 2.</td>
+<td><span class="m m-mid">Cumple con evidencia F2, H5, H7</span></td></tr>
+
+<tr><td><strong>NOM-001-SEDE-2012</strong> Instalaciones eléctricas (utilización)<br><span class="small">Secretaría de Energía (DOF 29-11-2012)</span></td>
+<td><b>Monitores, D3:</b> art. 517 (instalaciones en lugares de atención de la salud) y su parte de sistemas eléctricos esenciales</td>
+<td>Circuito dedicado con tierra física, protección contra humedad y cableado fuera de tránsito. La carga total (6.3 A) se compara con la capacidad del circuito (15 A) y con un límite de diseño de 12 A; la fase de escalamiento usa un segundo circuito.</td>
+<td>El PROY-NOM-001-SEDE-2018 reordena el art. 517; se cita la edición 2012 vigente en el catálogo oficial y se confirma la clasificación del área exterior con Mantenimiento.</td>
+<td><span class="m m-mid">Cumple con evidencia H5</span></td></tr>
+
+<tr><td><strong>NOM-004-SSA3-2012</strong> Del expediente clínico<br><span class="small">Secretaría de Salud (DOF 15-10-2012)</span></td>
+<td><b>Registro de la valoración (monitor):</b> 5.9 identificación del paciente; 5.10 fecha, hora y firma; 7.1 nota inicial de urgencias (7.1.1 fecha y hora, 7.1.2 signos vitales, 7.1.7 tratamiento); 7.3 nota de referencia/traslado</td>
+<td>Brazalete y tarjeta de triaje con el mismo número que el registro; folio provisional «Desconocido-N» si no hay identidad (O2). Los signos vitales del VS 9 se transcriben a la nota (O3–O4). El traslado lleva entrega SBAR con tarjeta y signos (O6). Los formatos en papel se capturan en SeuGea y se vinculan al expediente (X7).</td>
+<td>La doble captura papel → sistema puede crear duplicados; Admisión concilia cada identificador en X7 y el censo final (X2).</td>
+<td><span class="m m-ok">Cumple por diseño</span></td></tr>
+
+<tr><td><strong>NOM-024-SSA3-2012</strong> Sistemas de información de registro electrónico para la salud<br><span class="small">Secretaría de Salud (DOF 30-11-2012)</span></td>
+<td><b>Acceso a SeuGea y monitores con conectividad:</b> 5.3 confidencialidad; 5.6 disponibilidad; 6.5 identificación de pacientes; 6.6.3 autenticación de usuarios y dispositivos; 6.6.4 autorización por roles</td>
+<td>Solo terminales institucionales con credenciales personales. El Wi-Fi/HL7 del VS 9 se conecta únicamente si TIC lo valida en la red del hospital. Se eliminó el router 4G propio de la Etapa 2.</td>
+<td>En un IVM muchas víctimas llegan sin identificación ni CURP (6.5); el folio provisional se reconcilia después en X7. Un enlace externo contradiría 6.6.3.</td>
+<td><span class="m m-ok">Cumple por diseño</span></td></tr>
+
+<tr><td><strong>NOM-045-SSA2-2005</strong> Vigilancia, prevención y control de infecciones nosocomiales<br><span class="small">Secretaría de Salud</span></td>
+<td><b>Estación de higiene y limpieza de monitores:</b> 10.6.1 medidas de prevención; 10.6.1.5 capacitación; 10.6.7.5 manejo de residuos</td>
+<td>Higiene de manos en los 5 momentos de la OMS y desinfección de brazalete, sensor y superficie entre pacientes (carril M1). La estación es condición de apertura (H6). Capacitación en el briefing (H12) y en F0.5.</td>
+<td>El PROY-NOM-045-SSA-2024 y el PROY-NOM-045-SSA-2026 no son normas publicadas; se cita la versión 2005 vigente en el catálogo oficial.</td>
+<td><span class="m m-mid">Cumple con evidencia H6</span></td></tr>
+
+<tr><td><strong>NOM-087-SEMARNAT-SSA1-2002</strong> Residuos peligrosos biológico-infecciosos<br><span class="small">SEMARNAT y Secretaría de Salud (DOF 17-02-2003)</span></td>
+<td><b>Todos los puestos:</b> 6.2.1 separación y envasado desde el origen (coincide con NOM-027 B.1.1.5 y B.1.1.12)</td>
+<td>Contenedores RPBI y de punzocortantes en cada puesto (M4); limpieza terminal y disposición conforme a la norma (X3).</td>
+<td>El área exterior no tiene almacén temporal propio; requiere ruta y horario de retiro acordados con Servicios Generales.</td>
+<td><span class="m m-mid">Cumple con evidencia (ruta acordada)</span></td></tr>
+
+<tr><td><strong>NOM-127-SSA1-2021</strong> Agua para uso y consumo humano<br><span class="small">Secretaría de Salud (DOF 02-05-2022)</span></td>
+<td><b>Estación de higiene:</b> 5 especificaciones sanitarias (incluidas las microbiológicas) del agua de suministro o de relleno de depósitos</td>
+<td>La estación se llena solo con agua de la red potable del hospital; Mantenimiento registra el origen del agua y la prueba en H6.</td>
+<td>Un depósito portátil puede contaminarse aunque el agua de origen cumpla; por eso se vacía y desinfecta en X3.</td>
+<td><span class="m m-mid">Cumple con evidencia H6</span></td></tr>
+
+<tr><td><strong>NOM-240-SSA1-2012</strong> Instalación y operación de la tecnovigilancia<br><span class="small">Secretaría de Salud / COFEPRIS</span></td>
+<td><b>Las 4 tecnologías:</b> 7.1 y 12.3 notificación de incidentes adversos</td>
+<td>Si un equipo falla durante la operación se retira, se sustituye por el respaldo, se registra y, si hubo incidente adverso, se notifica y se conserva sin alterar (M3, X4).</td>
+<td>—</td>
+<td><span class="m m-ok">Cumple por diseño</span></td></tr>
+
+<tr><td><strong>Reglamento de Insumos para la Salud</strong>, arts. 82 y 83<br><span class="small">Secretaría de Salud / COFEPRIS</span></td>
+<td><b>Monitor, regulador, desfibrilador, estación:</b> art. 82 registro sanitario; art. 83 clases I, II y III según riesgo</td>
+<td>La compra exige registro sanitario vigente y clase de cada modelo (cap. 04, 4.6).</td>
+<td>Las fichas consultadas son del fabricante y no prueban registro en México; la ficha del iM3 indica que no todas las funciones están disponibles en todos los países.</td>
+<td><span class="m m-nd">Requisito de compra</span></td></tr>
+
+<tr><td><strong>NOM-003-SSPC-2011</strong> Señales y avisos para protección civil<br><span class="small">Secretaría de Seguridad y Protección Ciudadana (antes NOM-003-SEGOB-2011)</span></td>
+<td><b>Distribución del área:</b> colores, formas y símbolos de señales de evacuación, extintores y prohibición</td>
+<td>Señalización del sector, rutas de evacuación y aviso «No fumar» en el punto de oxígeno (F0.4, H4).</td>
+<td>Hay un PROY-NOM-003-SSPC-2026 en consulta pública; se aplica la versión vigente.</td>
+<td><span class="m m-mid">Cumple con evidencia H4</span></td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">7.2</span>Modelo de certificación y estándares internacionales</h2>
+<div class="table-wrap"><table>
+<thead><tr><th style="min-width:150px">Regulación · entidad</th><th style="min-width:190px">Artículo / numeral por tecnología</th><th style="min-width:230px">Cómo lo cumple la estrategia</th><th style="min-width:170px">Conflictos</th><th>Veredicto</th></tr></thead>
+<tbody>
+<tr><td><strong>MOCEBPASS</strong>, Manual para Hospitales, 2.ª ed.<br><span class="small">Consejo de Salubridad General</span></td>
+<td><b>Las 4:</b> 25/38 gestión integral del equipo médico<br><b>Monitor:</b> 2/23 priorización clínica<br><b>O₂, energía, agua:</b> 27/38 servicios prioritarios<br><b>Desfibrilador:</b> 27/31 reanimación<br><b>Higiene:</b> 5/31 (Acción Esencial 5)<br><b>Plan:</b> 9/24 emergencias externas; 1/31 identificación</td>
+<td>Equipos inventariados, probados y mantenidos antes de activar (F0.1, H9). El triaje usa el proceso institucional. El plan define activación, roles, comunicación y simulacro anual (F0.5, F1). Identificación con dos datos (O2).</td>
+<td>Es un modelo de certificación, no una norma obligatoria; puede exigir más que las NOM. Los numerales de estándar provienen de la Etapa 2.</td>
+<td><span class="m m-ok">Cumple por diseño</span></td></tr>
+
+<tr><td><strong>IEC 60601-1 e IEC 60601-1-2</strong> Seguridad básica y compatibilidad electromagnética<br><span class="small">International Electrotechnical Commission</span></td>
+<td><b>Monitor VS 9 y D3</b>; aplicable a todo equipo electromédico del área</td>
+<td>Se pide declaración de conformidad al proveedor; el D3 declara IEC 60601-1 y 60601-1-2. Se respetan los límites de temperatura y humedad del fabricante bajo la carpa.</td>
+<td>Son normas voluntarias; no sustituyen el registro sanitario.</td>
+<td><span class="m m-nd">Requisito de compra</span></td></tr>
+
+<tr><td><strong>IEC 80601-2-30, ISO 80601-2-61, ISO 80601-2-56</strong> PANI, oximetría y termometría<br><span class="small">ISO / IEC</span></td>
+<td><b>Monitor VS 9:</b> 80601-2-30 (PANI), 80601-2-61 (SpO₂), 80601-2-56 (temperatura)</td>
+<td>El VS 9 se seleccionó en parte porque declara la norma de cada parámetro que se mide en el triaje.</td>
+<td>La norma de un parámetro no cubre a los demás; el iM3 solo declara IEC 60601-2-49.</td>
+<td><span class="m m-ok">Cumple (documentado)</span></td></tr>
+
+<tr><td><strong>IEC 60601-2-4 e IEC 60601-2-27</strong> Desfibriladores y monitorización ECG<br><span class="small">IEC</span></td>
+<td><b>Desfibrilador D3</b></td>
+<td>Se exige el certificado IEC 60601-2-4 del D3 como condición de compra; ZOLL y Philips lo documentan.</td>
+<td>El Philips DFM100 no es apto en ambientes con oxígeno concentrado, incompatible con el punto de O₂ del área; por eso quedó en tercer lugar.</td>
+<td><span class="m m-nd">Requisito de compra</span></td></tr>
+
+<tr><td><strong>ISO 10524-1:2018/Amd 1:2023</strong> Reguladores de presión para gases medicinales<br><span class="small">ISO</span></td>
+<td><b>Cilindros tamaño E:</b> regulador con manómetro y flujómetro</td>
+<td>Se compra el sistema completo (válvula, regulador, manómetro, flujómetro y soporte) con trazabilidad de llenado; prueba de fugas en H7.</td>
+<td>Los conectores de cilindro difieren entre países (Catalina es de EUA); se verifica compatibilidad con el proveedor local de oxígeno.</td>
+<td><span class="m m-mid">Compra + evidencia H7</span></td></tr>
+
+<tr><td><strong>ISO 10651-4:2023</strong> Resucitadores manuales<br><span class="small">ISO</span></td>
+<td><b>2 BVM con reservorio</b> que acompañan al desfibrilador</td>
+<td>Tallas adecuadas, válvulas y reservorio revisados en el kit (F0.3) y en la prueba de H9.</td>
+<td>—</td>
+<td><span class="m m-nd">Requisito de compra</span></td></tr>
+
+<tr><td><strong>OMS · MC-IITT y Mass Casualty Management</strong><br><span class="small">Organización Mundial de la Salud (guía)</span></td>
+<td><b>Flujo de pacientes:</b> paso 1 (¿camina?) y paso 2 del MC-IITT; zonas rojo/amarillo/verde</td>
+<td>Triaje en la entrada, zona verde exterior, rojos y amarillos a las áreas permanentes; tarjetas MC-IITT en el kit y en el simulacro.</td>
+<td>Es una guía internacional, no una norma obligatoria; convive con el NEWS que el hospital usa en operación ordinaria.</td>
+<td><span class="m m-ok">Adoptada</span></td></tr>
+</tbody></table></div>
+
+<h2 id="conflictos"><span class="sec">7.3</span>Conflictos entre normas y cómo se resolvieron</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Conflicto</th><th>Resolución</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>NOM-027 pide oxígeno empotrado a muro (B.2.1.2.1) y lavabo (B.1.1.10) en el cubículo de valoración; un área temporal no tiene red de gases ni, a veces, plomería.</td><td>Se usa el cilindro tamaño E que la misma norma reconoce para el carro rojo (B.6.2.1.13). El lavabo fijo es la opción preferida; la estación portátil solo con aval de Epidemiología. El área es temporal y subordinada al servicio permanente, que sí cumple el equipamiento fijo.</td></tr>
+<tr><td>2</td><td>El entrevistado propuso extensiones de grado médico; NOM-016, 6.2 prohíbe extensiones convencionales y receptáculos múltiples para equipo electromédico.</td><td>Primera opción: circuito derivado con canalización y tierra física. Una extensión de grado hospitalario con tierra solo se acepta como excepción justificada por escrito por Mantenimiento; nunca multicontactos.</td></tr>
+<tr><td>3</td><td>Requisitos de centrales y redes de oxígeno (NOM-016, 6.3) frente a dos cilindros portátiles.</td><td>No se copian los requisitos de la red fija a cilindros sueltos; se aplican los de manejo seguro de cilindros (6.3.5.2) e ISO 10524-1.</td></tr>
+<tr><td>4</td><td>Clasificación de áreas blanca/gris/negra (NOM-016) frente a los colores rojo/amarillo/verde del triaje.</td><td>Son sistemas distintos: el área exterior es una zona clínica general; los colores del triaje indican prioridad clínica, no circulación quirúrgica.</td></tr>
+<tr><td>5</td><td>Estándares IEC/ISO frente a la autorización para operar.</td><td>Las normas de producto respaldan el expediente técnico, pero la apertura del área la autoriza la Dirección o el Comando con la lista firmada (H13).</td></tr>
+<tr><td>6</td><td>MOCEBPASS puede exigir más que las NOM.</td><td>Se diseña al requisito más estricto de ambos (p. ej., inventario y prueba antes de activar, simulacro anual).</td></tr>
+<tr><td>7</td><td>NOM-045 vigente (2005) frente a proyectos de sustitución (2024 y 2026).</td><td>Se cita solo la norma publicada y vigente; se revisará cuando el proyecto se publique como definitivo.</td></tr>
+</tbody></table></div>
+
+<div class="callout"><span class="ttl">Qué tendría que cambiar si una norma no se cumpliera</span>
+<p>Cada compuerta del diagrama corresponde a un requisito de esta tabla. Si la evidencia falla, el proceso no avanza: sin toma segura (NOM-016/NOM-001) se opera con batería y se escala a Mantenimiento; sin higiene funcional (NOM-027/NOM-045) se colocan dispensadores de solución alcoholada en cada puesto hasta restablecerla; sin presión mínima en el cilindro (ISO 10524-1) se cambia el cilindro; sin dictamen del sitio (NOM-016 8.1.1) se elige otra ubicación. Ver <a href="08-diagrama-conversion.html#compuertas">compuertas</a>.</p></div>
+
+</section><section class="chapter" id="08-diagrama-conversion">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 08</span><span>Paso 3.5</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Diagrama de flujo de conversión</h1>
+  <p class="lede">El proceso completo, de la preparación previa al regreso a «listo»: cinco fases, un carril paralelo, compuertas de seguridad y la explicación de cada paso.</p>
+</header>
+<p>El proceso de conversión tiene <strong>cinco fases secuenciales y un carril paralelo</strong>. Cada fase tiene su propio diagrama; los círculos de conector («De F1», «A F3») indican de dónde viene y a dónde sigue el flujo. Las normas y los responsables de cada paso aparecen en la nota lateral del diagrama y se repiten en la explicación escrita, que sigue exactamente los mismos identificadores.</p>
+<p class="no-print"><a href="evidencias/Diagrama_Conversion_F0-F4.pdf" target="_blank" rel="noopener">Descargar el diagrama completo en PDF (alta resolución)</a> · Haz clic en cualquier figura para verla a tamaño completo.</p>
+
+<div class="grid g3">
+  <div class="card"><div class="k">F0 · antes del evento</div><div class="t">Preparación</div><div class="d">Kit inventariado, mantenido y resguardado; plano del sector; capacitación y simulacro.</div></div>
+  <div class="card"><div class="k">F1 · al recibir el aviso</div><div class="t">Alerta y activación</div><div class="d">Aviso del CRUM, criterio de activación, código de desastre, roles.</div></div>
+  <div class="card"><div class="k">F2 · núcleo de Biomédica</div><div class="t">Habilitación del área</div><div class="d">Sitio, seguridad, señalización, energía, higiene, oxígeno, equipo, personal y liberación.</div></div>
+  <div class="card"><div class="k">F3 · operación</div><div class="t">Flujo del paciente</div><div class="d">Llegada, identificación, MC-IITT, re-triaje, atención, reevaluación, traslado o egreso.</div></div>
+  <div class="card"><div class="k">Carril M · en paralelo a F3</div><div class="t">Soporte continuo</div><div class="d">Higiene entre pacientes, baterías y presión, fallas de equipo, RPBI.</div></div>
+  <div class="card"><div class="k">F4 · cierre</div><div class="t">Desactivación y regreso a «listo»</div><div class="d">Censo, limpieza terminal, retiro de equipo, reposición, captura y debriefing.</div></div>
+</div>
+
+<figure><a href="assets/img/f-indice.jpg" target="_blank" rel="noopener"><img src="assets/img/f-indice.jpg" alt="Índice de fases del diagrama de conversión" loading="lazy" style="max-width:520px"></a><figcaption>Figura 8.1. Índice de fases del diagrama. IVM: incidente con víctimas múltiples.</figcaption></figure>
+
+<h2 id="compuertas"><span class="sec">8.1</span>Compuertas de seguridad</h2>
+<p>Una compuerta es una decisión que detiene el proceso si no se cumple una condición. Las once primeras ocurren <strong>antes de recibir al primer paciente</strong>; ninguna se salta por presión del evento.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Fase</th><th>Compuerta</th><th>Si no se cumple</th><th>Requisito que protege</th></tr></thead>
+<tbody>
+<tr><td>F0</td><td>¿Kit completo, vigente y probado?</td><td>Reponer faltantes, renovar lo vencido y repetir la prueba; el área no se declara lista</td><td>MOCEBPASS 25/38</td></tr>
+<tr><td>F1</td><td>¿Se cumple el criterio de activación?</td><td>Urgencias sigue con protocolo ordinario y NEWS, en alerta, comunicado con el CRUM</td><td>OPS 2023; NOM-016 8.2</td></tr>
+<tr><td>F1</td><td>¿Se autoriza abrir el área exterior?</td><td>Medidas alternas (pasillos, consultorios, egresos anticipados, referencia por CRUM); se reevalúa cada 15–30 min</td><td>Dirección / Comando</td></tr>
+<tr><td>F2</td><td>¿El evento dañó al hospital?</td><td>Evaluación estructural; si no es seguro, el Comité elige otro lugar</td><td>NOM-016 8.1.1; MOCEBPASS 10/24</td></tr>
+<tr><td>F2</td><td>¿Libre de obstáculos y apto para uso clínico?</td><td>Retirar obstáculos, instalar carpa, piso y luminarias o elegir ubicación alterna</td><td>NOM-027 7.1, 7.2.1</td></tr>
+<tr><td>F2</td><td>¿Se cumplen todas las condiciones de seguridad?</td><td>Reforzar perímetro, reubicar accesos, pedir apoyo a Protección Civil o policía</td><td>Seguridad institucional</td></tr>
+<tr><td>F2</td><td>¿La toma es segura, aterrizada y con respaldo?</td><td>Tender alimentación de emergencia o planta portátil; operar con batería al 100 % y kits manuales</td><td>NOM-016 6.2, 6.7.6; NOM-001-SEDE 517</td></tr>
+<tr><td>F2</td><td>¿La estación de higiene funciona y está abastecida?</td><td>Reabastecer o reparar; dispensadores de solución alcoholada en cada puesto mientras tanto</td><td>NOM-027 B.1.1.10; NOM-045; AESP 5</td></tr>
+<tr><td>F2</td><td>¿La presión del cilindro cumple el mínimo?</td><td>Cambiar el cilindro y volver a medir</td><td>ISO 10524-1; NOM-016 6.3.5.2</td></tr>
+<tr><td>F2</td><td>¿Todos los equipos pasan la prueba?</td><td>Etiquetar «fuera de servicio», sustituir con respaldo; si no hay, ajustar la capacidad del área</td><td>NOM-027 6.1.2.5; MOCEBPASS 25/38</td></tr>
+<tr><td>F2</td><td>¿Personal completo, con EPP y briefing concluido?</td><td>Pedir refuerzo al Comando y completar el briefing con quienes se incorporan</td><td>MOCEBPASS 9/24</td></tr>
+<tr><td>F4</td><td>¿Se cumplen los criterios de cierre?</td><td>El área queda en espera con personal mínimo y equipos listos</td><td>OMS; OPS 2023</td></tr>
+<tr><td>F4</td><td>¿Algún equipo con falla, daño o faltante?</td><td>Mantenimiento correctivo, orden de trabajo y tecnovigilancia si aplica</td><td>NOM-240; NOM-016 5.1.13.1</td></tr>
+</tbody></table></div>
+
+<!-- ===================== F0 ===================== -->
+<h2><span class="sec">8.2</span>F0 · Preparación (antes del evento)</h2>
+<figure><a href="assets/img/f0-preparacion.jpg" target="_blank" rel="noopener"><img src="assets/img/f0-preparacion.jpg" alt="Diagrama de la fase F0 de preparación" loading="lazy"></a><figcaption>Figura 8.2. Fase F0. No espera a la alerta: se mantiene todo el tiempo.</figcaption></figure>
+<div class="phase"><header><b>F0 · Preparación</b><span>Ingeniería Biomédica, Mantenimiento, Enfermería, Comité</span></header>
+<ol class="steps">
+<li><span class="id">F0.1</span><div><div class="what">Inventariar las 4 tecnologías</div><div class="why">Se comprueba que los monitores, el oxígeno portátil, el desfibrilador y la estación de higiene existan, funcionen y estén en su lugar. Lo que no tiene un estado verificado no cuenta como disponible.</div><div class="ref">MOCEBPASS 25/38 · Ingeniería Biomédica</div></div></li>
+<li><span class="id">F0.2</span><div><div class="what">Mantenimiento preventivo</div><div class="why">Cada equipo según el fabricante, con bitácora al día; en el desfibrilador se revisan además electrodos y batería.</div><div class="ref">NOM-016 5.1.13.1; NOM-027 6.1.2.5 · Biomédica y Mantenimiento</div></div></li>
+<li><span class="id">F0.3</span><div><div class="what">Armar y resguardar el kit</div><div class="why">5 monitores, 2 cilindros con regulador, desfibrilador, estación de higiene, 2 BVM, 4 kits manuales, tarjetas MC-IITT, formatos en papel y materiales de la OMS para IVM, listo para salir.</div><div class="ref">Biomédica y Enfermería</div></div></li>
+<li><span class="id">F0.4</span><div><div class="what">Plano y levantamiento del sector</div><div class="why">Medidas del sector exterior, tomas disponibles y circuito de planta que lo alimenta; base para la distribución y la señalización.</div><div class="ref">NOM-027 7.1, 7.2.1; NOM-003-SSPC-2011 · Mantenimiento y Biomédica</div></div></li>
+<li><span class="id">F0.5</span><div><div class="what">Capacitación y simulacro</div><div class="why">Constancia por persona y simulacro al menos cada 12 meses que incluye el MC-IITT.</div><div class="ref">NOM-016 5.1.13; MOCEBPASS 9/24 · Comité y Biomédica</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Kit completo, vigente y probado?</div><div class="why">No → corregir y reponer, volver a F0.2. Sí → área «lista para activar», en espera del aviso.</div></div></li>
+</ol></div>
+
+<!-- ===================== F1 ===================== -->
+<h2><span class="sec">8.3</span>F1 · Alerta y activación</h2>
+<figure><a href="assets/img/f1-activacion.jpg" target="_blank" rel="noopener"><img src="assets/img/f1-activacion.jpg" alt="Diagrama de la fase F1 de alerta y activación" loading="lazy"></a><figcaption>Figura 8.3. Fase F1.</figcaption></figure>
+<div class="phase"><header><b>F1 · Alerta y activación</b><span>Jefe de guardia, Comandante del incidente</span></header>
+<ol class="steps">
+<li><span class="id">A1</span><div><div class="what">Recibir y registrar el aviso</div><div class="why">El CRUM, Protección Civil o el primer respondiente avisa. El jefe de guardia registra lugar, tipo de incidente, hora, víctimas estimadas, mecanismo de lesión (aplastamiento, politrauma, inhalación de polvo) y tiempo de llegada de las primeras ambulancias.</div><div class="ref">Jefe de guardia</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Se cumple el criterio de activación?</div><div class="why">Se activa si (a) el IVM por derrumbe está confirmado o (b) las víctimas estimadas superan la capacidad de respuesta habitual de Urgencias, definida de antemano por el Comité. No → protocolo ordinario con NEWS, en alerta.</div><div class="ref">OPS 2023 nivel 3; NOM-016 8.2 · Comandante del incidente</div></div></li>
+<li class="crit"><span class="id">A2</span><div><div class="what">Activar el plan y avisar a los servicios</div><div class="why">Código de desastre interno y Puesto de Mando (Sistema de Comando de Incidentes Hospitalario). Se avisa a Urgencias, choque, quirófanos, imagen, banco de sangre, laboratorio, Biomédica, Mantenimiento, TI, Admisión, Enfermería, Seguridad y Trabajo Social. La hora del aviso inicia el indicador de tiempo.</div><div class="ref">MOCEBPASS 9/24; OPS 2023 · Comandante del incidente</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Se autoriza abrir el área temporal exterior?</div><div class="why">Lo autoriza la Dirección o el Comando. No → medidas alternas y reevaluación cada 15–30 min.</div></div></li>
+<li><span class="id">A3</span><div><div class="what">Asignar roles y registrar la activación</div><div class="why">Tarjetas de acción con titular y alterno: Comandante, líderes clínico, de recursos y de seguridad, encargado y asistente de triaje, líder de zona verde. En el área: coordinador médico, coordinadora de enfermería y responsables de Biomédica, Mantenimiento/electricidad y Seguridad.</div><div class="ref">OMS · Comandante del incidente</div></div></li>
+</ol></div>
+
+<!-- ===================== F2 ===================== -->
+<h2><span class="sec">8.4</span>F2 · Habilitación del área exterior</h2>
+<figure><a href="assets/img/f2-habilitacion.jpg" target="_blank" rel="noopener"><img src="assets/img/f2-habilitacion.jpg" alt="Diagrama de la fase F2 de habilitación del área exterior" loading="lazy"></a><figcaption>Figura 8.4. Fase F2, núcleo de Ingeniería Biomédica. Columna izquierda H2–H7; derecha H8–H14.</figcaption></figure>
+<div class="phase"><header><b>F2 · Habilitación</b><span>Mantenimiento, Seguridad, Enfermería, Ingeniería Biomédica, Coordinador médico</span></header>
+<ol class="steps">
+<li class="gate"><span class="id">◆</span><div><div class="what">¿El evento dañó al hospital?</div><div class="why">Ninguna área se ocupa sin dictamen. Sí → evaluación estructural y, si no es seguro, otro lugar.</div><div class="ref">NOM-016 8.1.1; MOCEBPASS 10/24 · Comité y Protección Civil interna</div></div></li>
+<li><span class="id">H2</span><div><div class="what">Revisar el espacio exterior</div><div class="why">Superficie firme y nivelada, drenaje pluvial, protección contra la intemperie, iluminación, ruta corta y directa a la sala de choque y carril de ambulancias libre y separado. Compuerta: ¿libre de obstáculos y apto para uso clínico?</div><div class="ref">NOM-027 7.1, 7.2.1 · Mantenimiento y Seguridad</div></div></li>
+<li><span class="id">H3</span><div><div class="what">Validar la seguridad</div><div class="why">Perímetro acordonado y accesos controlados; flujos separados de ambulancias, pacientes ambulatorios, familiares y medios; rutas de evacuación y extintores; riesgos estructurales y control de multitudes. Compuerta: ¿se cumplen todas las condiciones?</div><div class="ref">Seguridad institucional</div></div></li>
+<li><span class="id">H4</span><div><div class="what">Delimitar y señalizar el sector</div><div class="why">Entrada única y salida diferenciada, vía de un solo sentido, triaje cubierto; se marcan recepción y triaje, zona verde (4 puestos + monitor de respaldo), punto de traslado, higiene de manos, oxígeno con «No fumar», desfibrilador e información familiar, con cinta y letreros visibles de día y de noche.</div><div class="ref">NOM-027 7.1, 7.2.1; NOM-003-SSPC-2011; OMS · Mantenimiento y Seguridad</div></div></li>
+<li class="crit"><span class="id">H5</span><div><div class="what">Verificar la energía</div><div class="why">Tomas de grado hospitalario (o extensión con tierra física solo como excepción documentada) en un circuito respaldado por la planta de emergencia, para 5 monitores (0.9 A c/u) y el cargador del desfibrilador (1.8 A); sin multicontactos; carga dentro de la capacidad del circuito; cables con pasacables y aislados del agua. Compuerta: ¿toma segura, aterrizada y con respaldo?</div><div class="ref">NOM-016 4.13, 6.2, 6.7.6; MOCEBPASS 7/24 y 8/24 · Mantenimiento y Biomédica</div></div></li>
+<li><span class="id">H6</span><div><div class="what">Verificar la estación de higiene de manos</div><div class="why">Agua, jabón antiséptico, solución alcohólica 60–80 %, toallas, contenedor, tanque o drenaje para aguas grises y carteles de los 5 momentos; se prueba el grifo o dispensador. Compuerta: ¿funciona y está abastecida?</div><div class="ref">MOCEBPASS 5/31 (AESP 5); NOM-045-SSA2-2005 · Enfermería</div></div></li>
+<li><span class="id">H7</span><div><div class="what">Preparar el oxígeno</div><div class="why">Regulador con caudalímetro y sin fugas, cilindro sujeto en su carro, sin grasa ni calor cerca, lejos de ignición; puntas nasales y mascarillas con reservorio a la mano. Compuerta: ¿presión ≥ mínimo del manual del regulador?</div><div class="ref">NOM-016 6.3.5.2; ISO 10524-1:2018/Amd 1:2023 · Biomédica y Terapia respiratoria</div></div></li>
+<li><span class="id">H8</span><div><div class="what">Desplegar el equipo</div><div class="why">Un monitor por puesto y uno de respaldo; desfibrilador central, visible y señalizado; estación de higiene a la entrada de la zona verde; cada monitor con brazaletes de varias tallas, sensor de SpO₂ y termómetro.</div><div class="ref">NOM-027 7.2.3; MOCEBPASS 5/31 · Biomédica</div></div></li>
+<li class="crit"><span class="id">H9</span><div><div class="what">Probar el funcionamiento</div><div class="why">Monitores: inspección, batería, autoprueba y medición de prueba. Desfibrilador: autoprueba, electrodos adulto/pediátrico, cables ECG, papel, batería y descarga con carga de prueba. Oxígeno: contenido, regulador, flujómetro y fugas. Etiqueta de mantenimiento vigente en todos. Compuerta: ¿todos pasan?</div><div class="ref">MOCEBPASS 25/38 c); NOM-027 6.1.2.5 · Biomédica</div></div></li>
+<li><span class="id">H10</span><div><div class="what">Registrar el inventario desplegado</div><div class="why">Número de inventario o serie, ubicación, hora, nivel de batería o presión del cilindro y responsable.</div><div class="ref">NOM-016 5.1.13.1 · Biomédica</div></div></li>
+<li><span class="id">H11</span><div><div class="what">Asignar y preparar al personal</div><div class="why">Médico líder de triaje, médicos, enfermería por puesto, camilleros, técnico de Biomédica de guardia, registro y admisión, Trabajo Social y Seguridad; chaleco o gafete por función y EPP.</div><div class="ref">Coordinador médico del área</div></div></li>
+<li><span class="id">H12</span><div><div class="what">Briefing operativo (10–15 min)</div><div class="why">Objetivo del área, criterios MC-IITT y de reclasificación, ruta y radio con la sala de choque, uso de oxígeno, desfibrilador y monitores, higiene, documentación y roles ante un paro. Compuerta: ¿personal completo, con EPP y briefing concluido?</div><div class="ref">Coordinador médico del área</div></div></li>
+<li class="crit"><span class="id">H13</span><div><div class="what">Lista de verificación firmada: área liberada</div><div class="why">El coordinador médico revisa y firma espacio, seguridad, señalización, electricidad, higiene, equipos probados, personal e insumos. La hora de liberación cierra el indicador de tiempo de habilitación.</div><div class="ref">NOM-016 5.1.13.1 · Biomédica y líder clínico · <a href="09-documentacion.html#preapertura">formato L-01</a></div></div></li>
+<li><span class="id">H14</span><div><div class="what">Abrir el área temporal</div><div class="why">Se declara OPERATIVA, se registra la hora y se avisa al Comando, al CRUM, a las ambulancias y a la sala de choque.</div><div class="ref">Coordinador médico del área</div></div></li>
+</ol></div>
+
+<!-- ===================== F3 ===================== -->
+<h2><span class="sec">8.5</span>F3 · Operación: flujo del paciente</h2>
+<figure><a href="assets/img/f3-operacion.jpg" target="_blank" rel="noopener"><img src="assets/img/f3-operacion.jpg" alt="Diagrama de la fase F3 de operación y flujo del paciente" loading="lazy"></a><figcaption>Figura 8.5. Fase F3. Los pacientes que no caminan pasan al paso 2 del MC-IITT en la entrada de Urgencias.</figcaption></figure>
+<div class="phase"><header><b>F3 · Flujo del paciente</b><span>Seguridad, triaje, Enfermería, médico líder de zona verde, camilleros</span></header>
+<ol class="steps">
+<li><span class="id">O1</span><div><div class="what">Llegada por la entrada exterior única</div><div class="why">En ambulancia, por sus medios o traídos por terceros, por vía de un solo sentido. Seguridad controla multitudes y dirige a familiares al punto de información. Si hay químicos, gas o materiales peligrosos se descontamina antes del triaje; polvo y escombro no activan la descontaminación.</div><div class="ref">NOM-027 7.1, 7.2.1, 7.2.4; OMS · Seguridad y camilleros</div></div></li>
+<li><span class="id">O2</span><div><div class="what">Identificar al paciente y entregar tarjeta de triaje</div><div class="why">Higiene de manos; dos identificadores o folio provisional «Desconocido-N»; brazalete y tarjeta con el mismo número que el registro; hora de llegada. En paralelo, Admisión registra en papel (O2b) sin detener el triaje.</div><div class="ref">MOCEBPASS 1/31; NOM-004 5.9, 7.1 · Asistente de triaje, Admisión</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">Paso 1 del MC-IITT: ¿el paciente camina?</div><div class="why">Lo decide un médico. No → paso 2 del MC-IITT en la entrada de Urgencias (rojo, amarillo, azul o gris, sin bajar de categoría; amarillos con revaloración cada 5–10 min con el monitor).</div><div class="ref">MC-IITT; NOM-027 5.4 · Médico encargado de triaje</div></div></li>
+<li class="crit"><span class="id">O3</span><div><div class="what">Re-triaje en la zona verde (4 puestos)</div><div class="why">Deambulación, respiración y frecuencia respiratoria, pulso radial o llenado capilar y estado de conciencia, complementados con el monitor (FC, PA, SpO₂, temperatura); una lectura dudosa se confirma con el kit manual. <strong>Signo de alto riesgo en adulto:</strong> FR &lt; 10 o &gt; 30; FC &lt; 60 o &gt; 130; SpO₂ &lt; 92 %; mala perfusión; AVPU distinto de A. Si hay signo rojo → oxígeno por indicación y traslado.</div><div class="ref">NOM-027 5.4, 7.2.3; MOCEBPASS 2/23; OMS · Enfermería y médico líder de zona verde</div></div></li>
+<li><span class="id">O4</span><div><div class="what">Atención de pacientes verdes</div><div class="why">Puesto asignado y signos vitales completos; curación menor, inmovilización, analgesia, hidratación oral y contención emocional, registrados en la hoja de atención; observación breve con reevaluaciones (propuesta: cada 15–30 min durante 30–60 min, según criterio médico).</div><div class="ref">NOM-027 7.2.8 · Médico y Enfermería</div></div></li>
+<li><span class="id">O5</span><div><div class="what">Oxígeno por indicación médica</div><div class="why">Puntas nasales 1–4 L/min o mascarilla con reservorio 10–15 L/min, titulando a SpO₂ 94–98 % y vigilando el contenido del cilindro. Si cambia la gravedad se actualiza la tarjeta (color, hora, motivo, signos) y se avisa al coordinador y al área receptora.</div><div class="ref">ISO 10524-1 · Enfermería y Terapia respiratoria</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Paro cardiorrespiratorio?</div><div class="why">Se llama al equipo de choque, RCP de alta calidad y ritmo con parches. FV o TV sin pulso → descarga bifásica con la energía del fabricante y algoritmo de soporte vital avanzado. El modo manual solo lo usa personal con SVA; la RCP, cualquier persona capacitada.</div><div class="ref">MOCEBPASS 26/31 f), 27/31; IEC 60601-2-4; ISO 10651-4 · Médico con SVA</div></div></li>
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Deterioro en la reevaluación?</div><div class="why">Se repite el criterio de O3 y se vigilan SpO₂ &lt; 94 %, alteración de la conciencia, dolor torácico o síncope; si la valoración se retrasa se repite el MC-IITT.</div><div class="ref">Médico</div></div></li>
+<li class="crit"><span class="id">O6</span><div><div class="what">Traslado a Urgencias (entra por paso 2)</div><div class="why">Ruta corta sin cruzar el carril de ambulancias; rojos en camilla de inmediato con camillero y personal clínico, aviso por radio y oxígeno portátil si hay hipoxemia; el desfibrilador acompaña si hubo paro y se repone al área. Entrega estructurada SBAR con tarjeta y signos; se registra la hora de salida.</div><div class="ref">NOM-004 7.3 · Camilleros y Enfermería</div></div></li>
+<li><span class="id">O7</span><div><div class="what">Egreso o referencia</div><div class="why">Criterio: signos estables, dolor controlado, camina, sin datos de alarma. Alta con nota, indicaciones por escrito, signos de alarma, receta y citas, con Trabajo Social para reunificación; nadie permanece más de 12 h. Si necesita estudios o manejo adicional → transferencia (O7b) a Urgencias, consulta o a otra unidad vía CRUM.</div><div class="ref">NOM-027 5.5, 5.6, 6.2.7 · Médico</div></div></li>
+</ol></div>
+
+<!-- ===================== M ===================== -->
+<h2><span class="sec">8.6</span>Carril M · en paralelo durante F3</h2>
+<figure><a href="assets/img/m-carril-paralelo.jpg" target="_blank" rel="noopener"><img src="assets/img/m-carril-paralelo.jpg" alt="Diagrama del carril M de actividades paralelas" loading="lazy" style="max-width:620px"></a><figcaption>Figura 8.6. Carril M: corre sin orden fijo mientras dure la operación.</figcaption></figure>
+<div class="phase"><header><b>Carril M</b><span>Enfermería, Ingeniería Biomédica</span></header>
+<ol class="steps">
+<li><span class="id">M1</span><div><div class="what">Higiene de manos y desinfección entre pacientes</div><div class="why">Estación, brazalete, sensor y superficies con desinfectante compatible; 5 momentos de la OMS; reposición de material.</div><div class="ref">MOCEBPASS 5/31, 13/24; NOM-045 · Enfermería</div></div></li>
+<li><span class="id">M2</span><div><div class="what">Vigilar baterías y presión del cilindro</div><div class="why">Durante todo el turno; se cambian al llegar al mínimo del manual de cada modelo.</div><div class="ref">Ingeniería Biomédica</div></div></li>
+<li><span class="id">M3</span><div><div class="what">Si falla un equipo: retirar, sustituir y registrar</div><div class="why">Se sustituye con el respaldo; si hubo incidente adverso se notifica por tecnovigilancia y el equipo se conserva sin alterarlo.</div><div class="ref">NOM-240-SSA1-2012 7.1, 12.3; MOCEBPASS 25/38 g) · Biomédica</div></div></li>
+<li><span class="id">M4</span><div><div class="what">Segregar los RPBI en cada puesto</div><div class="why">Contenedores por puesto para separar desde el origen.</div><div class="ref">NOM-087-SEMARNAT-SSA1-2002; MOCEBPASS 5/24 · Enfermería</div></div></li>
+</ol></div>
+
+<!-- ===================== F4 ===================== -->
+<h2><span class="sec">8.7</span>F4 · Desactivación y regreso a «listo»</h2>
+<figure><a href="assets/img/f4-desactivacion.jpg" target="_blank" rel="noopener"><img src="assets/img/f4-desactivacion.jpg" alt="Diagrama de la fase F4 de desactivación" loading="lazy"></a><figcaption>Figura 8.7. Fase F4. Termina devolviendo el kit a F0.</figcaption></figure>
+<div class="phase"><header><b>F4 · Desactivación</b><span>Comandante, Médico, Limpieza, Biomédica, Admisión, Comité</span></header>
+<ol class="steps">
+<li class="gate"><span class="id">◆</span><div><div class="what">¿Se cumplen los criterios de cierre?</div><div class="why">(1) Ya no llegarán más víctimas y (2) Urgencias puede absorber a los restantes con su triaje habitual. Autoriza la Dirección o el Comando; aviso por perifoneo. No → standby con personal mínimo.</div><div class="ref">OMS; OPS 2023 · Comandante del incidente</div></div></li>
+<li><span class="id">X2</span><div><div class="what">Transferir a quien siga afuera y hacer el censo final</div><div class="why">Ningún paciente sin destino registrado; verdes egresados, amarillos y rojos trasladados, reclasificados; aviso de cierre al CRUM, Urgencias y choque; hora de cierre.</div><div class="ref">NOM-027 6.2.7 · Médico</div></div></li>
+<li><span class="id">X3</span><div><div class="what">Limpieza y desinfección terminal</div><div class="why">Superficies, camillas y equipos según el fabricante; RPBI conforme a la norma; la estación de higiene se vacía y desinfecta.</div><div class="ref">NOM-087-SEMARNAT-SSA1-2002</div></div></li>
+<li><span class="id">X4</span><div><div class="what">Retirar, limpiar e inspeccionar el equipo</div><div class="why">Daños por intemperie; recarga de baterías; descarga del registro de eventos del desfibrilador; reposición de parches y papel; presión remanente de O₂ y cilindros a recarga; conciliación con el inventario de despliegue. Compuerta: ¿falla, daño o faltante? → correctivo y tecnovigilancia.</div><div class="ref">NOM-016 5.1.13.1 · Ingeniería Biomédica</div></div></li>
+<li><span class="id">X5</span><div><div class="what">Retornar el equipo y restablecer el espacio</div><div class="why">Equipos aptos a su ubicación en Urgencias; se retiran señalización, carpa y cableado; se libera el carril de ambulancias.</div></div></li>
+<li><span class="id">X6</span><div><div class="what">Reponer cilindros, electrodos e insumos</div><div class="why">El kit no se guarda incompleto.</div><div class="ref">Biomédica y Terapia respiratoria</div></div></li>
+<li><span class="id">X7</span><div><div class="what">Capturar en SeuGea los formatos de papel</div><div class="why">Cada identificador provisional se vincula con su expediente.</div><div class="ref">NOM-004-SSA3-2012 · Admisión</div></div></li>
+<li><span class="id">X8</span><div><div class="what">Bitácora y mantenimiento correctivo</div><div class="why">Se completa la bitácora del evento y se cierran correctivos pendientes.</div><div class="ref">NOM-016 5.1.13.1; NOM-027 6.1.2.5 · Biomédica</div></div></li>
+<li><span class="id">X9</span><div><div class="what">Informe, debriefing y actualización del plan</div><div class="why">Indicadores: tiempo de activación y de apertura, llegada a triaje, pacientes por color, tiempo de traslado a choque, reclasificaciones, uso de O₂ y desfibrilador, fallas de equipo y eventos adversos; lecciones aprendidas y actualización del plan y la lista.</div><div class="ref">OMS (recuperación); OPS 2023; MOCEBPASS 9/24 · Comité</div></div></li>
+<li><span class="id">FIN</span><div><div class="what">Kit en «listo», regresa a F0</div><div class="why">Informe final al Comité Hospitalario de Emergencias y Desastres; Urgencias vuelve a operación ordinaria.</div></div></li>
+</ol></div>
+
+<h2><span class="sec">8.8</span>Pasos críticos: qué falla si se omiten o se hacen fuera de orden</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Paso</th><th>Por qué sostiene el proceso</th><th>Si se omite</th><th>Si se hace fuera de orden</th></tr></thead>
+<tbody>
+<tr><td><strong>A2</strong> Activar el plan</td><td>Es lo que convierte una alerta en una respuesta coordinada: sin código de desastre no hay Puesto de Mando ni servicios avisados.</td><td>Cada servicio reacciona por su cuenta; la sala de choque no sabe que llegarán rojos desde el exterior.</td><td>Abrir el área antes de activar genera un segundo servicio sin mando, justo lo que la estrategia evita.</td></tr>
+<tr><td><strong>H5</strong> Verificar la energía</td><td>Los 5 monitores y el desfibrilador dependen de una toma segura; el circuito típico es de 15 A.</td><td>Conexiones improvisadas con multicontactos: riesgo de choque, sobrecarga o apagón a mitad del triaje.</td><td>Si se prueba el equipo (H9) antes de H5, las pruebas se hacen con batería y no revelan la falla de la toma.</td></tr>
+<tr><td><strong>H9</strong> Probar el funcionamiento</td><td>Es la última barrera antes de que un equipo toque a un paciente.</td><td>Un monitor con brazalete defectuoso subclasifica a un paciente; un desfibrilador sin batería falla en el paro.</td><td>Probar antes de desplegar (H8) deja sin verificar daños del traslado; después de abrir (H14) el fallo aparece con pacientes.</td></tr>
+<tr><td><strong>H13</strong> Lista firmada</td><td>Convierte las once compuertas en una decisión documentada con un responsable.</td><td>Nadie puede demostrar que el área cumplía al abrir; se pierde la trazabilidad que exigen NOM-016 y MOCEBPASS.</td><td>Firmar antes del briefing (H12) libera el área con personal que no conoce rutas ni criterios.</td></tr>
+<tr><td><strong>O3</strong> Re-triaje en zona verde</td><td>Un paciente que camina puede estar grave; los signos vitales detectan lo que el paso 1 no ve.</td><td>Pacientes con SpO₂ &lt; 92 % o taquicardia quedan en un área de baja complejidad.</td><td>Atender (O4) antes de re-triar consume un puesto y retrasa el traslado de quien lo necesita.</td></tr>
+<tr><td><strong>O6</strong> Traslado a Urgencias</td><td>Es la salida del rojo/amarillo hacia los recursos que el área no tiene.</td><td>El área se convierte en sala de choque improvisada sin carro rojo completo.</td><td>Trasladar sin aviso por radio ni SBAR hace que la sala de choque reciba sin preparación ni historia.</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="09-documentacion">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 09</span><span>Paso 3.6</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Documentación de conversión</h1>
+  <p class="lede">Guías rápidas y listas de verificación listas para imprimir, una por tecnología seleccionada, más la liberación preapertura y la bitácora de turno.</p>
+</header>
+<p>Materiales listos para imprimir y colocar en el área, uno por tecnología seleccionada y por audiencia. Se basan en las funciones documentadas de cada modelo y en el diagrama F0–F4; no sustituyen el manual del fabricante ni la capacitación, y se actualizan con el manual del equipo realmente adquirido.</p>
+<p class="no-print"><button onclick="window.print()" style="font:inherit;font-weight:700;padding:6px 14px;border:1px solid #0b4f6c;background:#0b4f6c;color:#fff;border-radius:6px;cursor:pointer">Imprimir esta página</button></p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Código</th><th>Documento</th><th>Tecnología</th><th>Audiencia</th><th>Dónde se usa</th></tr></thead>
+<tbody>
+<tr><td class="mono">G-01</td><td>Guía rápida de valoración con monitor</td><td>Mindray VS 9</td><td>Enfermería y médicos de triaje</td><td>Pegada en cada puesto</td></tr>
+<tr><td class="mono">G-02</td><td>Guía rápida de oxígeno portátil</td><td>Cilindro tamaño E</td><td>Enfermería, Terapia respiratoria, camilleros</td><td>En el carro del cilindro</td></tr>
+<tr><td class="mono">G-03</td><td>Lista de verificación del desfibrilador y reanimación</td><td>Mindray BeneHeart D3</td><td>Equipo de reanimación, Enfermería, Biomédica</td><td>Junto al desfibrilador</td></tr>
+<tr><td class="mono">G-04</td><td>Protocolo de la estación de higiene de manos</td><td>Lavabo fijo / Cambro MHWS18</td><td>Todo el personal, Limpieza, Epidemiología, Servicios Generales</td><td>En la estación</td></tr>
+<tr><td class="mono">L-01</td><td>Lista de liberación preapertura (H13)</td><td>Las cuatro</td><td>Coordinador médico, Biomédica, Mantenimiento</td><td>Antes de H14</td></tr>
+<tr><td class="mono">L-02</td><td>Bitácora de turno del área</td><td>Las cuatro</td><td>Jefe de turno, Biomédica</td><td>Carril M, cada turno</td></tr>
+<tr><td class="mono">C-01</td><td>Plan de capacitación</td><td>Las cuatro</td><td>Jefatura de Urgencias, Enfermería, Biomédica</td><td>F0.5 y H12</td></tr>
+</tbody></table></div>
+
+<!-- G-01 -->
+<section class="guide" id="g01">
+<header><div><div class="code">G-01 · Monitoreo</div><h3>Valoración rápida con monitor de signos vitales</h3></div><div class="aud"><b>Para:</b> Enfermería y médicos de triaje<br>Equipo: Mindray VS 9 (modo de medición puntual)</div></header>
+<div class="body">
+<h4>Antes del primer paciente del turno</h4>
+<ol class="chk">
+<li>Revisa que el monitor esté limpio, sin daños en carcasa, cables ni brazalete, y con la etiqueta de mantenimiento vigente.</li>
+<li>Verifica el nivel de batería en pantalla; el equipo debe estar conectado a la toma del puesto (no a un multicontacto).</li>
+<li>Comprueba que tengas brazaletes de varias tallas, sensor de SpO₂ y sonda de temperatura con sus cubiertas.</li>
+</ol>
+<h4>Con cada paciente</h4>
+<ol class="chk">
+<li>Higiene de manos. Confirma dos identificadores o el folio provisional de la tarjeta de triaje.</li>
+<li>Elige el brazalete por la circunferencia del brazo y colócalo según el manual; coloca el sensor de SpO₂ en un dedo sin esmalte y en reposo.</li>
+<li>Toma PA, pulso, SpO₂ y temperatura; cuenta la frecuencia respiratoria y valora el estado de conciencia (AVPU).</li>
+<li>Si una lectura no concuerda con el paciente (movimiento, mala perfusión, artefacto), repítela o confírmala con el kit manual.</li>
+<li>Anota hora y valores en la hoja de atención con el número de la tarjeta de triaje.</li>
+<li>Desinfecta brazalete, sensor y superficie con el desinfectante compatible antes del siguiente paciente.</li>
+</ol>
+<div class="stop"><b>Reclasifica y avisa al médico líder de zona verde de inmediato si:</b> FR &lt; 10 o &gt; 30 · FC &lt; 60 o &gt; 130 · SpO₂ &lt; 92 % · mala perfusión · el paciente no está alerta (AVPU ≠ A). En la reevaluación, alerta también con SpO₂ &lt; 94 %, dolor torácico o síncope.</div>
+<p class="small" style="margin-top:10px">Recuerda: es un monitor de medición puntual, no de vigilancia continua. Un paciente que necesita monitoreo continuo no pertenece a la zona verde. Si el monitor falla: retíralo, etiqueta «fuera de servicio», usa el monitor de respaldo y avisa a Biomédica (M3).</p>
+</div>
+<div class="foot">Referencias: diagrama pasos O3–O4 y M1 · NOM-027 5.4 y 7.2.3 · NOM-004 7.1.2 · ISO 80601-2-30 / 2-61 / 2-56 · Actualizar con el manual del fabricante del equipo adquirido.</div>
+</section>
+
+<!-- G-02 -->
+<section class="guide" id="g02">
+<header><div><div class="code">G-02 · Soporte vital</div><h3>Oxígeno portátil: uso y relevo del cilindro</h3></div><div class="aud"><b>Para:</b> Enfermería, Terapia respiratoria, camilleros<br>Equipo: cilindro de aluminio tamaño E (≈680 L) con regulador y flujómetro</div></header>
+<div class="body">
+<ol class="chk">
+<li>Confirma la etiqueta de <b>oxígeno medicinal</b>, que el cilindro esté sujeto en su carro y que el regulador, manómetro y flujómetro estén íntegros.</li>
+<li>Lee la presión en el manómetro y anótala en la bitácora de turno (L-02). Si está por debajo del mínimo del manual del regulador, cambia el cilindro.</li>
+<li>Mantén el cilindro lejos de calor, chispas, aceite y grasa; no manipules conexiones con guantes o manos con crema.</li>
+<li>Administra solo por indicación médica y con el dispositivo indicado: puntas nasales 1–4 L/min o mascarilla con reservorio 10–15 L/min, titulando a SpO₂ 94–98 %.</li>
+<li>Durante un traslado, el cilindro va con el paciente; al entregarlo, regrésalo al área y anota la presión remanente.</li>
+<li>Pide reposición antes de agotar la reserva; nunca dejes el área sin un cilindro listo.</li>
+</ol>
+<div class="table-wrap"><table>
+<caption>Autonomía teórica de un cilindro tamaño E lleno (sin reserva; la real es menor)</caption>
+<thead><tr><th>Flujo</th><th class="num">2 L/min</th><th class="num">4 L/min</th><th class="num">10 L/min</th><th class="num">15 L/min</th></tr></thead>
+<tbody><tr><td>Minutos aproximados</td><td class="num">340</td><td class="num">170</td><td class="num">68</td><td class="num">45</td></tr></tbody></table></div>
+<div class="stop"><b>Detén el uso</b> si escuchas una fuga, el manómetro baja sin uso o el regulador está dañado: cierra la válvula si es seguro, retira el cilindro del área de pacientes y avisa a Biomédica.</div>
+</div>
+<div class="foot">Referencias: diagrama pasos H7, O5, O6 y M2 · NOM-016 6.3.5.2 · NOM-027 Ap. B.6.2.1.13 · ISO 10524-1:2018/Amd 1:2023.</div>
+</section>
+
+<!-- G-03 -->
+<section class="guide" id="g03">
+<header><div><div class="code">G-03 · Soporte vital</div><h3>Desfibrilador y respuesta a paro: lista de verificación</h3></div><div class="aud"><b>Para:</b> Equipo de reanimación, Enfermería, Ingeniería Biomédica<br>Equipo: Mindray BeneHeart D3 + 2 BVM con reservorio</div></header>
+<div class="body">
+<h4>Verificación al abrir el área y en cada turno</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Elemento</th><th>Criterio</th><th>Turno 1</th><th>Turno 2</th><th>Turno 3</th></tr></thead>
+<tbody>
+<tr><td>Ubicación</td><td>Central, visible, señalizado, sin obstruir el paso de camillas, lejos de la fuente de calor</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>Autoprueba</td><td>Sin alarmas, según el manual</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>Batería / carga</td><td>Cargada y conectada a la toma del área</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>Electrodos / parches</td><td>Adulto y pediátrico, sellados, dentro de vigencia</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>Cables ECG y papel</td><td>Íntegros; papel disponible</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>BVM × 2</td><td>Tallas, válvulas, reservorio y conexión a O₂</td><td><span class="box"></span></td><td><span class="box"></span></td><td><span class="box"></span></td></tr>
+<tr><td>Firma</td><td>Responsable</td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<h4>Ante un paro</h4>
+<ol class="chk">
+<li>Activa el código y pide por radio al equipo de choque; inicia RCP de alta calidad (cualquier persona capacitada).</li>
+<li>Coloca los parches y monitoriza el ritmo. El <b>modo DEA</b> puede usarlo personal con soporte vital básico; el <b>modo manual</b>, cardioversión y marcapasos solo personal con soporte vital avanzado.</li>
+<li>FV o TV sin pulso: descarga bifásica con la energía que indica el fabricante; nadie toca al paciente durante la descarga.</li>
+<li>Continúa el algoritmo de soporte vital avanzado y traslada a la sala de choque; el desfibrilador acompaña al paciente y se repone al área.</li>
+<li>Registra hora, intervenciones y responsable; al cierre Biomédica descarga el registro de eventos (X4).</li>
+</ol>
+<div class="stop"><b>Nunca</b> hagas descargas de prueba sobre una persona. Las pruebas de descarga se hacen con la carga de prueba del fabricante (H9). El área exterior estabiliza y traslada; no reemplaza al carro rojo ni a la sala de choque.</div>
+</div>
+<div class="foot">Referencias: diagrama pasos H9 y «¿Paro?» de F3 · NOM-027 Ap. B.6.2.1.3 · MOCEBPASS 27/31 · IEC 60601-2-4 · ISO 10651-4:2023.</div>
+</section>
+
+<!-- G-04 -->
+<section class="guide" id="g04">
+<header><div><div class="code">G-04 · Infraestructura</div><h3>Estación de higiene de manos: operación y abastecimiento</h3></div><div class="aud"><b>Para:</b> todo el personal · Limpieza · Epidemiología · Servicios Generales<br>Equipo: lavabo clínico fijo o Cambro MHWS18 (68 L limpios / 77 L residuales)</div></header>
+<div class="body">
+<h4>Al abrir y en cada turno (Enfermería / Limpieza)</h4>
+<ol class="chk">
+<li>Confirma agua limpia de la red potable del hospital, jabón líquido, toallas desechables y solución alcoholada 60–80 % en la estación y en cada puesto.</li>
+<li>Prueba la bomba de pedal (o el grifo) y el dispensador de jabón.</li>
+<li>Revisa el nivel del depósito de agua residual; vacíalo <b>solo</b> por la ruta aprobada por Servicios Generales, nunca al piso ni al drenaje pluvial.</li>
+<li>Seca el piso alrededor y verifica que no haya salpicaduras sobre equipo biomédico.</li>
+</ol>
+<h4>Para todo el personal</h4>
+<ol class="chk">
+<li>Higiene de manos en los 5 momentos de la OMS: antes de tocar al paciente, antes de un procedimiento limpio, después del riesgo de exposición a fluidos, después de tocar al paciente y después de tocar su entorno.</li>
+<li>Entre pacientes, desinfecta también el brazalete, el sensor y la superficie del puesto (G-01).</li>
+<li>Desecha toallas en basura común; lo que tenga sangre o fluidos va al contenedor RPBI del puesto.</li>
+</ol>
+<div class="stop"><b>Si la estación no funciona</b> (sin agua, sin jabón, fuga o depósito residual lleno): suspende su uso, coloca solución alcoholada en cada puesto y avisa a Mantenimiento. Sin higiene de manos funcional el área no abre (H6).</div>
+<p class="small" style="margin-top:10px">La esterilización de instrumental sigue a cargo del servicio institucional; esta estación no se usa para lavar instrumental. Al cierre se vacía y desinfecta (X3).</p>
+</div>
+<div class="foot">Referencias: diagrama pasos H6, M1 y X3 · NOM-027 Ap. B.1.1.10–B.1.1.12 · NOM-045-SSA2-2005 · NOM-127-SSA1-2021 · NOM-087-SEMARNAT-SSA1-2002 · OMS (2009) Guidelines on hand hygiene.</div>
+</section>
+
+<!-- L-01 -->
+<section class="guide" id="preapertura">
+<header><div><div class="code">L-01 · Paso H13</div><h3>Lista de liberación preapertura del área temporal</h3></div><div class="aud"><b>Firma:</b> Coordinador médico del área<br>Con: Ingeniería Biomédica y Mantenimiento</div></header>
+<div class="body">
+<p class="small">Fecha: ____________ · Hora de activación (A2): ________ · Hora de liberación: ________ · Ubicación del sector: ______________________</p>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Condición</th><th>Evidencia</th><th>Responsable</th><th>OK</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Activación y uso del sitio autorizados por la Dirección o el Comando</td><td>Registro del Puesto de Mando</td><td>Comandante</td><td><span class="box"></span></td></tr>
+<tr><td>2</td><td>Sector sin daño estructural, libre de obstáculos, con carril de ambulancias libre</td><td>Dictamen e inspección H2</td><td>Mantenimiento / Protección Civil</td><td><span class="box"></span></td></tr>
+<tr><td>3</td><td>Perímetro, accesos, rutas de evacuación y extintores verificados</td><td>Revisión H3</td><td>Seguridad</td><td><span class="box"></span></td></tr>
+<tr><td>4</td><td>Señalización de entrada, triaje, zona verde, traslado, higiene, O₂ («No fumar»), desfibrilador e información</td><td>Recorrido H4</td><td>Mantenimiento</td><td><span class="box"></span></td></tr>
+<tr><td>5</td><td>Toma segura, aterrizada y con respaldo; sin multicontactos; carga ≤ capacidad del circuito</td><td>Medición H5</td><td>Mantenimiento</td><td><span class="box"></span></td></tr>
+<tr><td>6</td><td>Estación de higiene funcionando y abastecida; solución alcoholada en cada puesto</td><td>Prueba H6</td><td>Enfermería</td><td><span class="box"></span></td></tr>
+<tr><td>7</td><td>2 cilindros sujetos, sin fugas, con presión ≥ mínimo</td><td>Lectura H7 (anotar bar/psi): ____ / ____</td><td>Biomédica</td><td><span class="box"></span></td></tr>
+<tr><td>8</td><td>5 monitores, desfibrilador y BVM probados; sin equipo «fuera de servicio» en el área</td><td>Formato H9 + inventario H10</td><td>Biomédica</td><td><span class="box"></span></td></tr>
+<tr><td>9</td><td>Personal completo con EPP e identificación por función</td><td>Rol H11</td><td>Coordinador médico</td><td><span class="box"></span></td></tr>
+<tr><td>10</td><td>Briefing concluido (MC-IITT, rutas, radio, O₂, desfibrilador, roles ante paro)</td><td>Lista de asistencia H12</td><td>Coordinador médico</td><td><span class="box"></span></td></tr>
+<tr><td>11</td><td>Insumos: curación, inmovilización, analgésicos, tarjetas MC-IITT, formatos en papel, contenedores RPBI</td><td>Recorrido</td><td>Enfermería</td><td><span class="box"></span></td></tr>
+<tr><td>12</td><td>Comunicación por radio probada con la sala de choque y el Comando</td><td>Prueba de radio</td><td>Coordinador médico</td><td><span class="box"></span></td></tr>
+</tbody></table></div>
+<p>Área liberada: <span class="box"></span> Sí &nbsp; <span class="box"></span> No (motivo): ___________________________ &nbsp; Firma: ______________________</p>
+</div>
+<div class="foot">Si algún renglón no se cumple, el área no se abre: se aplica la acción de la compuerta correspondiente (cap. 08, 8.1). Referencias: NOM-016 5.1.13.1 · MOCEBPASS 25/38 y 9/24.</div>
+</section>
+
+<!-- L-02 -->
+<section class="guide" id="bitacora-turno">
+<header><div><div class="code">L-02 · Carril M</div><h3>Bitácora de turno del área temporal</h3></div><div class="aud"><b>Para:</b> Jefe de turno e Ingeniería Biomédica</div></header>
+<div class="body">
+<p class="small">Turno: ________ · Fecha: ________ · Jefe de turno: ______________________</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Hora</th><th>Batería monitores 1–5 (%)</th><th>Batería D3</th><th>Presión cilindro A / B</th><th>Depósito agua limpia / residual</th><th>Fallas o retiros (M3)</th><th>Firma</th></tr></thead>
+<tbody>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table></div>
+<p class="small">Indicadores del turno para el debriefing (X9): pacientes por color ___ / ___ / ___ · reclasificaciones ___ · traslados a choque ___ · uso de O₂ ___ · uso del desfibrilador ___ · eventos adversos ___</p>
+</div>
+</section>
+
+<h2 id="capacitacion"><span class="sec">9.1</span>C-01 · Plan de capacitación</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Audiencia</th><th>Contenido</th><th>Formato</th><th>Cuándo</th><th>Evidencia</th></tr></thead>
+<tbody>
+<tr><td>Enfermería y médicos de triaje</td><td>MC-IITT, criterios de alto riesgo, uso del VS 9 y del kit manual, registro con folio provisional</td><td>Práctica con el equipo + G-01</td><td>F0.5 y briefing H12</td><td>Constancia por persona</td></tr>
+<tr><td>Médicos con SVA y equipo de reanimación</td><td>Modos del D3, cardioversión, marcapasos, coordinación con la sala de choque</td><td>Práctica con simulador + G-03</td><td>F0.5</td><td>Constancia y simulacro</td></tr>
+<tr><td>Personal con SVB (enfermería, camilleros)</td><td>RCP, modo DEA del D3, BVM, traslado con oxígeno</td><td>Práctica + G-02, G-03</td><td>F0.5</td><td>Constancia</td></tr>
+<tr><td>Terapia respiratoria y camilleros</td><td>Manejo seguro de cilindros, lectura de manómetro, autonomía, relevo</td><td>Demostración + G-02</td><td>F0.5</td><td>Constancia</td></tr>
+<tr><td>Limpieza y Servicios Generales</td><td>Operación de la estación, vaciado del depósito, RPBI, limpieza terminal</td><td>Demostración + G-04</td><td>F0.5</td><td>Constancia</td></tr>
+<tr><td>Mantenimiento</td><td>Circuito del sector, prohibición de multicontactos, contingencia eléctrica</td><td>Recorrido del plano F0.4</td><td>F0.4–F0.5</td><td>Plano firmado</td></tr>
+<tr><td>Todo el personal asignado</td><td>Objetivo del área, rutas, radio, roles ante paro</td><td>Briefing 10–15 min</td><td>H12, cada activación</td><td>Lista de asistencia</td></tr>
+<tr><td>Comité y todos los anteriores</td><td>Simulacro integral con paciente rojo, amarillo y verde, cambio de gravedad y falla de energía o de equipo</td><td>Simulacro</td><td>Al menos cada 12 meses</td><td>Acta de simulacro y acciones correctivas</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="10-bitacora-ia">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 10</span><span>Paso 3.8</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Bitácora de uso de IA</h1>
+  <p class="lede">Registro acumulado desde la Etapa 1: qué se pidió, qué se conservó, cambió o rechazó, y cómo se verificó cada fuente.</p>
+</header>
+<p>Bitácora continua desde la Etapa 1, con el formato de la guía: cada entrada registra al menos una cosa que el equipo cambió o rechazó, y toda fuente o cifra que la IA mencionó se verificó contra el documento original antes de incluirla.</p>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Fecha</th><th>Herramienta</th><th>Qué se pidió</th><th>Qué se conservó, cambió o rechazó, y por qué</th><th>Fuente(s) que mencionó y cómo se verificaron</th></tr></thead>
+<tbody>
+<tr><th colspan="5">Etapa 1 · Diagnóstico</th></tr>
+<tr><td>28/08/2026</td><td>ChatGPT</td><td>Explicación de los puntos de la Etapa 1</td><td>Se conservó la estructura de la actividad; las fuentes se revisaron directamente antes de usarlas.</td><td>Documento oficial de la actividad</td></tr>
+<tr><td>30/08/2026</td><td>ChatGPT</td><td>Análisis del MRP UMSS</td><td>Se conservó su modelo de espacios y equipamiento; <strong>se rechazó</strong> tratar sus cantidades y precios de 2008 como datos actuales o como una NOM.</td><td>MRP UMSS original</td></tr>
+<tr><td>01/09/2026</td><td>ChatGPT</td><td>Comparación de hospitales</td><td>Se eligió el Gea González por disponibilidad de información; <strong>se rechazó</strong> usar el Hospital Balbuena como principal aunque tiene buen antecedente de IVM.</td><td>Fuentes oficiales del Gea y de la Secretaría de Salud</td></tr>
+<tr><td>04/09/2026</td><td>ChatGPT</td><td>Comparación para seleccionar el área temporal</td><td><strong>Se cambió</strong> la idea inicial de cafetería/estacionamiento por un sector exterior adyacente a Urgencias; <strong>se rechazó</strong> ocupar toda la explanada porque afectaría a las ambulancias.</td><td>WHO, FGI, Programa Hospital Seguro</td></tr>
+<tr><td>08/09/2026</td><td>ChatGPT</td><td>Comparación de áreas a conservar en el diseño</td><td>Se conservaron triaje y pacientes verdes; <strong>se modificó</strong> atender amarillos de forma general (quedó condicionado a infraestructura); <strong>se rechazó</strong> trasladar rojos al área temporal.</td><td>WHO MC-IITT</td></tr>
+
+<tr><th colspan="5">Etapa 2 · Plan tecnológico</th></tr>
+<tr><td>05/10/2026</td><td>ChatGPT</td><td>Identificar equipos y recursos para un área de recepción y triaje</td><td>Se conservaron los equipos de valoración inicial y registro; <strong>se descartaron</strong> tecnologías de áreas críticas porque la propuesta es para baja agudeza.</td><td>NOM-027 y NOM-016, contrastadas con sus publicaciones oficiales</td></tr>
+<tr><td>08/10/2026</td><td>ChatGPT</td><td>Requisitos mínimos de equipamiento de un área temporal de Urgencias</td><td><strong>Se ajustaron</strong> las propuestas porque el área es extensión de recepción y triaje, no sala de choque.</td><td>NOM-027 y Manual MOCEBPASS: apartados de valoración, equipamiento y seguridad del paciente</td></tr>
+<tr><td>15/10/2026</td><td>ChatGPT</td><td>Comparar tecnologías para elegir las cuatro a investigar</td><td>Se seleccionaron monitor, oxígeno portátil, DEA y estación de registro como las que cubrían las principales necesidades.</td><td>NOM-027 y estándares IEC/ISO; se revisó que las funciones fueran pertinentes</td></tr>
+<tr><td>20/10/2026</td><td>ChatGPT</td><td>Precios aproximados para un presupuesto preliminar</td><td>Se usaron solo como estimación; <strong>no se consideraron definitivos</strong> porque cambian con marca, especificación y proveedor.</td><td>Referencias de mercado y compras públicas; quedaron como preliminares</td></tr>
+<tr><td>23/10/2026</td><td>ChatGPT</td><td>Distribución del área en el estacionamiento</td><td>Se conservó separar recepción, valoración y circulación; como no se confirmó un plano actualizado, <strong>la distribución se manejó como conceptual</strong>.</td><td>Información institucional del Gea González</td></tr>
+
+<tr><th colspan="5">Etapa 3 · Estrategia final y portafolio</th></tr>
+<tr><td>Nov. 2026 (borrador del 27/11)</td><td>Asistente de IA</td><td>Redacción preliminar de la Etapa 3</td><td><strong>Se cambiaron</strong> la estación SeuGea por la estación de higiene de manos y el DEA por el desfibrilador manual con monitor, motivado por la retroalimentación académica; <strong>se rechazó</strong> que la IA inventara respuestas de entrevista, nombres o cifras: la sección 3.3 quedó como protocolo hasta tener la entrevista real.</td><td>Numerales B.1.1 y B.6.2 de la NOM-027 cotejados en el texto publicado en el DOF</td></tr>
+<tr><td>Nov. 2026 (borrador del 27/11)</td><td>Asistente de IA</td><td>Comparación de modelos y normas por tecnología</td><td>Se conservaron solo prestaciones sustentadas en manuales o fichas; <strong>se rechazaron</strong> afirmaciones de disponibilidad o cumplimiento sin ficha. Al verificar se encontró que el PDF de Welch Allyn era del ProBP 3400, no del Connex Spot, y se bajó a segunda opción.</td><td>Fichas y manuales de Mindray, EDAN, ZOLL, Philips, Catalina, Cambro, PolyJohn y MONSAM; alerta de retiro del iM3 en la base de la FDA</td></tr>
+<tr><td>01/12/2026</td><td>Claude (Anthropic)</td><td>Ensamblar el portafolio web a partir de los documentos del equipo y revisar consistencia entre etapas</td><td>Se conservaron el contenido y las decisiones del equipo. <strong>Se corrigieron</strong> en el diagrama los marcadores de borrador y el supuesto de 100 VA por monitor, sustituido por los valores de placa. <strong>Se rechazó</strong> llenar con cifras no medidas los datos propios del hospital (capacidad de Urgencias, circuito de planta, presión mínima): quedaron como parámetros con responsable y fuente.</td><td>Numerales de NOM-004 (5.9, 5.10, 7.1, 7.3) y NOM-024 (5.3, 5.6, 6.5, 6.6.3, 6.6.4) cotejados en el SIDOF; cambio de nomenclatura de NOM-003-SEGOB a NOM-003-SSPC y fechas de NOM-127 y NOM-240 confirmados en PLATIICA</td></tr>
+</tbody></table></div>
+
+</section><section class="chapter" id="11-referencias">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 11</span><span>APA</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Referencias</h1>
+  <p class="lede">Fuentes reales consultadas en las tres etapas, en formato APA 7.ª edición.</p>
+</header>
+<div class="refs">
+<h3>Normativa mexicana</h3>
+<p>Comisión Federal para la Protección contra Riesgos Sanitarios. (s. f.). <em>Guía para la obtención del registro sanitario de dispositivos médicos</em>. https://www.gob.mx/cms/uploads/attachment/file/910280/Gu_a_para_la_obtenci_n_del_Registro_Sanitario_de_Dispositivos_M_dicos.pdf</p>
+<p>Consejo de Salubridad General. (2026). <em>Manual del Modelo de Certificación y Estandarización de Buenas Prácticas en Atención de Servicios de Salud para Hospitales</em> (2.ª ed.). https://dof.gob.mx/2026/CSG/Manual_Hospitales_MOCEBPASS.pdf</p>
+<p>Secretaría de Energía. (2012, 29 de noviembre). <em>Norma Oficial Mexicana NOM-001-SEDE-2012, Instalaciones eléctricas (utilización)</em>. Diario Oficial de la Federación. https://platiica.economia.gob.mx/normalizacion/nom-001-sede-2012/</p>
+<p>Secretaría de Gobernación. (2011, 23 de diciembre). <em>Norma Oficial Mexicana NOM-003-SEGOB-2011, Señales y avisos para protección civil.- Colores, formas y símbolos a utilizar</em> [nomenclatura vigente: NOM-003-SSPC-2011]. Diario Oficial de la Federación. https://platiica.economia.gob.mx/normalizacion/nom-003-sspc-2011/</p>
+<p>Secretaría de Medio Ambiente y Recursos Naturales y Secretaría de Salud. (2003, 17 de febrero). <em>Norma Oficial Mexicana NOM-087-SEMARNAT-SSA1-2002, Protección ambiental – Salud ambiental – Residuos peligrosos biológico-infecciosos – Clasificación y especificaciones de manejo</em>. Diario Oficial de la Federación. https://platiica.economia.gob.mx/normalizacion/nom-087-semarnat-ssa1-2002/</p>
+<p>Secretaría de Salud. (1998, 4 de febrero). <em>Reglamento de Insumos para la Salud</em>. Diario Oficial de la Federación. https://www.ordenjuridico.gob.mx/Documentos/Federal/html/wo88318.html</p>
+<p>Secretaría de Salud. (2009). <em>Norma Oficial Mexicana NOM-045-SSA2-2005, Para la vigilancia epidemiológica, prevención y control de las infecciones nosocomiales</em>. Diario Oficial de la Federación. https://sidof.segob.gob.mx/notas/5120943</p>
+<p>Secretaría de Salud. (2012, 15 de octubre). <em>Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico</em>. Diario Oficial de la Federación. https://sidof.segob.gob.mx/notas/docFuente/5272787</p>
+<p>Secretaría de Salud. (2012, 30 de octubre). <em>Norma Oficial Mexicana NOM-240-SSA1-2012, Instalación y operación de la tecnovigilancia</em>. Diario Oficial de la Federación. https://sidof.segob.gob.mx/notas/docFuente/5275834</p>
+<p>Secretaría de Salud. (2012, 30 de noviembre). <em>Norma Oficial Mexicana NOM-024-SSA3-2012, Sistemas de información de registro electrónico para la salud. Intercambio de información en salud</em>. Diario Oficial de la Federación. https://dof.gob.mx/nota_detalle_popup.php?codigo=5280847</p>
+<p>Secretaría de Salud. (2013, 8 de enero). <em>Norma Oficial Mexicana NOM-016-SSA3-2012, Que establece las características mínimas de infraestructura y equipamiento de hospitales y consultorios de atención médica especializada</em>. Diario Oficial de la Federación. https://www.dof.gob.mx/nota_detalle.php?codigo=5284306&amp;fecha=08/01/2013</p>
+<p>Secretaría de Salud. (2013, 4 de septiembre). <em>Norma Oficial Mexicana NOM-027-SSA3-2013, Regulación de los servicios de salud. Que establece los criterios de funcionamiento y atención en los servicios de urgencias de los establecimientos para la atención médica</em>. Diario Oficial de la Federación. https://platiica.economia.gob.mx/normalizacion/wp-content/uploads/sites/2/PDF_Normas_Publicas/027ssa32013.pdf</p>
+<p>Secretaría de Salud. (2022, 2 de mayo). <em>Norma Oficial Mexicana NOM-127-SSA1-2021, Agua para uso y consumo humano. Límites permisibles de la calidad del agua</em>. Diario Oficial de la Federación. https://sidof.segob.gob.mx/notas/5650705</p>
+
+<h3>Documentos institucionales</h3>
+<p>Dirección General de Modernización del Sector Salud. (s. f.). <em>Gestión de equipo médico</em>. Secretaría de Salud.</p>
+<p>Hospital General Dr. Manuel Gea González. (2025a). <em>Informe de autoevaluación del Director General, enero–junio 2025</em>. Secretaría de Salud.</p>
+<p>Hospital General Dr. Manuel Gea González. (2025b). <em>Programa Institucional 2025–2030</em>. Diario Oficial de la Federación. https://sidof.segob.gob.mx/notas/5770673</p>
+<p>Hospital General Dr. Manuel Gea González. (2025c). <em>Reporte de gestión enero–septiembre 2025</em>. Secretaría de Salud.</p>
+<p>Secretaría de Salud. (2024, 25 de enero). <em>Hospital Gea González amplía capacidad en servicio de Urgencias y cuenta con nueva sala de espera</em>. Gobierno de México.</p>
+
+<h3>Organismos internacionales y guías</h3>
+<p>ECRI. (2025). <em>Monitors, vital signs</em> [Product comparison]. ECRI.</p>
+<p>Facility Guidelines Institute. (2021). <em>Guidance for designing health and residential care facilities that respond and adapt to emergency conditions</em>. https://fgiguidelines.org/wp-content/uploads/2021/04/FGI_Guidance_for_Facilities_that_Respond_and_Adapt_to_Emergency_Conditions.pdf</p>
+<p>Organización Panamericana de la Salud. (2023). <em>Instructivo para elaborar un plan hospitalario de respuesta a emergencias de salud y desastres</em> (OPS/PHE/CPI/23-0015). OPS.</p>
+<p>World Health Organization. (2007). <em>Mass casualty management systems: Strategies and guidelines for building health sector capacity</em>. WHO.</p>
+<p>World Health Organization. (2009). <em>WHO guidelines on hand hygiene in health care</em>. https://iris.who.int/handle/10665/44102</p>
+<p>World Health Organization. (2025). <em>Mass casualty management</em>. https://www.who.int/teams/integrated-health-services/clinical-services-and-systems/emergency-and-critical-care/mass-casualty-management</p>
+<p>World Health Organization. (s. f.). <em>Interagency Integrated Triage Tool</em>. https://www.who.int/tools/triage</p>
+
+<h3>Normas técnicas internacionales</h3>
+<p>International Electrotechnical Commission. (2011). <em>Medical electrical equipment – Part 2-27: Particular requirements for the basic safety and essential performance of electrocardiographic monitoring equipment</em> (IEC 60601-2-27:2011).</p>
+<p>International Electrotechnical Commission. (2018). <em>Medical electrical equipment – Part 2-4: Particular requirements for the basic safety and essential performance of cardiac defibrillators</em> (IEC 60601-2-4:2010+AMD1:2018). https://webstore.iec.ch/en/publication/62752</p>
+<p>International Electrotechnical Commission. (2018). <em>Medical electrical equipment – Part 2-30: Particular requirements for the basic safety and essential performance of automated non-invasive sphygmomanometers</em> (IEC 80601-2-30:2018).</p>
+<p>International Electrotechnical Commission. (2020a). <em>Medical electrical equipment – Part 1: General requirements for basic safety and essential performance</em> (IEC 60601-1:2005+AMD1:2012+AMD2:2020).</p>
+<p>International Electrotechnical Commission. (2020b). <em>Medical electrical equipment – Part 1-2: General requirements for basic safety and essential performance – Collateral standard: Electromagnetic disturbances</em> (IEC 60601-1-2:2014+AMD1:2020).</p>
+<p>International Electrotechnical Commission. (2024). <em>Medical electrical equipment – Part 2-49: Particular requirements for the basic safety and essential performance of multifunction patient monitors</em> (IEC 80601-2-49:2018+AMD1:2024).</p>
+<p>International Organization for Standardization. (2018). <em>Medical electrical equipment – Part 2-56: Particular requirements for basic safety and essential performance of clinical thermometers for body temperature measurement</em> (ISO 80601-2-56:2017+Amd 1:2018).</p>
+<p>International Organization for Standardization. (2023a). <em>Pressure regulators for use with medical gases – Part 1: Pressure regulators and pressure regulators with flow-metering devices</em> (ISO 10524-1:2018/Amd 1:2023). https://www.iso.org/standard/67190.html</p>
+<p>International Organization for Standardization. (2023b). <em>Lung ventilators – Part 4: Particular requirements for user-powered resuscitators</em> (ISO 10651-4:2023).</p>
+<p>International Organization for Standardization. (2026). <em>Medical electrical equipment – Part 2-61: Particular requirements for basic safety and essential performance of pulse oximeter equipment</em> (ISO 80601-2-61:2026). https://www.iso.org/standard/84595.html</p>
+
+<h3>Fabricantes: fichas técnicas, manuales y alertas</h3>
+<p>Baxter. (2025). <em>Welch Allyn Connex Spot Monitor: Instructions for use</em> (software version 1.5X). Baxter International.</p>
+<p>Cambro. (s. f.). <em>Mobile handwash station</em>. https://www.cambro.com/Products/handwashing/mobile-handwash-station/mobile-handwash-station/</p>
+<p>Catalina Cylinders. (s. f.). <em>Medical aluminum cylinders: M6, M9 y ME</em> [Fichas técnicas]. https://www.catalinacylinders.com/markets/medical/</p>
+<p>EDAN USA. (2023). <em>iM3 vital signs monitor</em> [Folleto]. https://edanusa.com/wp-content/uploads/sites/12/2023/04/iM3-brochure-2023.pdf</p>
+<p>Food and Drug Administration. (2026). <em>Class 2 device recall: EDAN, iM3</em>. https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=217957</p>
+<p>Mindray. (s. f.-a). <em>BeneHeart D3: Defibrillator/monitor</em>. https://www.mindray.com/en/products/defibrillation-system/beneheart-d3</p>
+<p>Mindray. (s. f.-b). <em>VS 9: Monitor de signos vitales</em>. https://www.mindray.com/es/products/patient-monitoring/vital-signs-monitoring/vs-9</p>
+<p>MONSAM. (s. f.). <em>Portable single 6” basin handwashing sink: HWS-009S</em>. https://portablesink.com/product/single-basin-self-contained-portable-sink-model-hws-009s-complete-sanitizing-station/</p>
+<p>Philips. (s. f.). <em>Efficia DFM100 desfibrilador/monitor: Instrucciones de uso</em>. https://www.documents.philips.com/assets/Instruction%20for%20Use/20210226/d33cec66392b41d7b638acdb0061263a.pdf</p>
+<p>PolyJohn. (s. f.). <em>Bravo</em>. https://www.polyjohn.com/bravo</p>
+<p>ZOLL Medical Corporation. (s. f.). <em>R Series ALS operator’s guide</em>. https://www.zoll.com/-/media/Product-Materials/product-manuals/r-series/01/9650-0912-01-Rev-YA.ashx</p>
+
+<h3>Literatura técnica</h3>
+<p>Miniati, R., Iadanza, E., &amp; Dori, F. (2016). <em>Clinical engineering: From devices to systems</em>. Academic Press.</p>
+</div>
+<div class="callout"><span class="ttl">Comunicaciones personales</span><p>De acuerdo con APA 7, las entrevistas se citan solo en el texto y no en la lista de referencias: M. L. Aguilar (comunicación personal, Etapa 1, 2026) y P. E. González Rodríguez (comunicación personal, Etapa 3, 2026).</p></div>
+
+</section><section class="chapter" id="12-anexos">
+<header class="page-head">
+  <div class="meta"><span class="chap">Capítulo 12</span><span>Anexos</span><span>Equipo X · Gpo. 602</span></div>
+  <h1>Anexos y evidencias del curso</h1>
+  <p class="lede">Entregables originales de las etapas y actividades de módulo que sustentan este portafolio, disponibles para descarga.</p>
+</header>
+<p>Los entregables originales del semestre se conservan sin cambios como evidencia de cómo se construyó la estrategia. Cada uno alimentó un capítulo del portafolio.</p>
+
+<h2><span class="sec">12.1</span>Entregables de las etapas</h2>
+<div class="grid g2">
+  <a class="card" href="evidencias/Etapa1_Diagnostico.pdf" target="_blank" rel="noopener"><div class="k">PDF · Etapa 1</div><div class="t">Diagnóstico, problema y validación</div><div class="d">Contingencia, área, estado actual, brechas, declaración del problema, entrevista de validación, objetivos SMART y Gantt. → Cap. 01</div></a>
+  <a class="card" href="evidencias/Etapa2_PlanTecnologico.pdf" target="_blank" rel="noopener"><div class="k">PDF · Etapa 2</div><div class="t">Plan tecnológico</div><div class="d">Identificación de tecnología, regulación preliminar, diagnóstico de necesidades, costos, croquis, mapa documental y características técnicas. → Cap. 02</div></a>
+  <a class="card" href="evidencias/Etapa3_AvanceEstrategia.pdf" target="_blank" rel="noopener"><div class="k">PDF · Etapa 3 (avance)</div><div class="t">Evaluación, infraestructura, entrevista y cumplimiento</div><div class="d">Versión de trabajo de los pasos 3.1–3.4 que este portafolio consolida. → Caps. 04–07</div></a>
+  <a class="card" href="evidencias/Diagrama_Conversion_F0-F4.pdf" target="_blank" rel="noopener"><div class="k">PDF · Paso 3.5</div><div class="t">Diagrama de flujo de conversión F0–F4</div><div class="d">Versión de alta resolución del diagrama, con los valores eléctricos finales. → Cap. 08</div></a>
+</div>
+
+<h2><span class="sec">12.2</span>Actividades de módulo</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Actividad</th><th>Qué se hizo</th><th>Cómo alimentó la estrategia</th><th>Archivo</th></tr></thead>
+<tbody>
+<tr><td><strong>AM1</strong> · Resumen sobre el área de Urgencias</td><td>Síntesis de la NOM-027 (componentes, equipamiento mínimo, infraestructura) y clasificación de dispositivos según el Reglamento de Insumos para la Salud (art. 83) y la FDA.</td><td>Base de las clases sanitarias tentativas de la Etapa 2 y del requisito de registro sanitario (cap. 07).</td><td><a href="evidencias/AM1_Resumen_Urgencias.pdf" target="_blank" rel="noopener">PDF</a></td></tr>
+<tr><td><strong>AM2</strong> · Investigación ECRI sobre monitores de signos vitales</td><td>Tipos de monitor (spot-check, continuo, configurado, modular), agudeza, parámetros y recomendaciones de compra de ECRI, aplicadas al área temporal.</td><td>Definió el monitor spot-check de baja agudeza y el criterio de al menos 4 h de batería que descartó al EDAN iM3 (cap. 04).</td><td><a href="evidencias/AM2_ECRI_Monitores.pdf" target="_blank" rel="noopener">PDF</a></td></tr>
+<tr><td><strong>AM3</strong> · Compara y justifica</td><td>Ejercicio de método con tres máquinas de anestesia y comparación técnica del monitor integrado frente a dispositivos independientes.</td><td>Justificó la estrategia híbrida: monitor integrado por puesto + kits manuales de respaldo; fijó el método de tablas comparativas del cap. 04.</td><td><a href="evidencias/AM3_Compara_y_Justifica.pdf" target="_blank" rel="noopener">PDF</a></td></tr>
+<tr><td><strong>Actividad en clase 4</strong> · Verificación de infraestructura</td><td>Matriz de ingenierías (carga eléctrica, gases, ambiente, espacio, normativa y audiencia) para las cuatro tecnologías.</td><td>Primer cálculo eléctrico (supuesto de 100 VA por monitor), sustituido luego por datos de placa; sustento del cambio de SeuGea a estación de higiene (caps. 03 y 05).</td><td><a href="evidencias/AM4_Matriz_Ingenierias.pdf" target="_blank" rel="noopener">PDF</a></td></tr>
+</tbody></table></div>
+
+<h2><span class="sec">12.3</span>Glosario de siglas</h2>
+<div class="table-wrap"><table>
+<tbody>
+<tr><td><b>AESP</b></td><td>Acciones Esenciales para la Seguridad del Paciente</td><td><b>MOCEBPASS</b></td><td>Modelo de Certificación y Estandarización de Buenas Prácticas en Atención de Servicios de Salud</td></tr>
+<tr><td><b>AVPU</b></td><td>Alerta, responde a la Voz, al dolor (Pain), no responde (Unresponsive)</td><td><b>NEWS</b></td><td>National Early Warning Score (triaje ordinario del hospital)</td></tr>
+<tr><td><b>BVM</b></td><td>Bolsa-válvula-mascarilla</td><td><b>PANI</b></td><td>Presión arterial no invasiva</td></tr>
+<tr><td><b>CRUM</b></td><td>Centro Regulador de Urgencias Médicas</td><td><b>RPBI</b></td><td>Residuos peligrosos biológico-infecciosos</td></tr>
+<tr><td><b>DEA</b></td><td>Desfibrilador externo automático</td><td><b>SBAR</b></td><td>Situación, Antecedentes, Evaluación, Recomendación (entrega estructurada)</td></tr>
+<tr><td><b>EPP</b></td><td>Equipo de protección personal</td><td><b>SeuGea</b></td><td>Sistema de registro clínico electrónico del Hospital Gea González</td></tr>
+<tr><td><b>IVM</b></td><td>Incidente con víctimas múltiples</td><td><b>SVA / SVB</b></td><td>Soporte vital avanzado / básico</td></tr>
+<tr><td><b>MC-IITT</b></td><td>Mass Casualty Interagency Integrated Triage Tool (OMS)</td><td><b>SpO₂</b></td><td>Saturación periférica de oxígeno</td></tr>
+</tbody></table></div>
+
+</section>
+</main>
+</body></html>
